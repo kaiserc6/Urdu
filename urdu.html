@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اردو — Bayna Yadayk Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f172a; --bg2:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
+    --line:#334155; --card:#1e293b; --card2:#273449;
+    --emerald:#10b981; --emerald-d:#059669;
+    --gold:#f59e0b; --gold-d:#d97706;
+    --rose:#f43f5e; --rose-d:#e11d48;
+    --sky:#38bdf8; --sky-d:#0284c7;
+    --violet:#a78bfa;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter',system-ui,sans-serif; background:radial-gradient(ellipse at top,#1e293b 0%,#0f172a 60%); color:var(--ink); min-height:100vh; }
+  header { border-bottom:1px solid var(--line); background:rgba(15,23,42,.85); backdrop-filter:blur(12px); position:sticky; top:0; z-index:10; }
+  nav { max-width:860px; margin:0 auto; padding:14px 16px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  nav .brand { font-weight:700; font-size:22px; font-family:'Noto Nastaliq Urdu',serif; background:linear-gradient(135deg,var(--emerald),var(--sky)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; padding:0 6px; }
+  nav a { color:var(--muted); text-decoration:none; font-size:14px; cursor:pointer; padding:6px 12px; border-radius:8px; transition:all .2s; }
+  nav a:hover { color:#fff; background:rgba(148,163,184,.15); }
+  main { max-width:860px; margin:0 auto; padding:32px 16px 100px; }
+  h1 { font-size:30px; margin:0 0 4px; background:linear-gradient(135deg,#fff,#94a3b8); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  h2 { font-size:19px; margin:28px 0 12px; color:var(--sky); font-weight:700; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .unit-link { display:block; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:12px; cursor:pointer; position:relative; transition:all .25s cubic-bezier(.34,1.56,.64,1); transform:translateY(0); overflow:hidden; }
+  .unit-link::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at var(--mx,50%) var(--my,0%), rgba(56,189,248,.18), transparent 60%); opacity:0; transition:opacity .25s; }
+  .unit-link:hover { border-color:var(--sky-d); transform:translateY(-4px) scale(1.01); box-shadow:0 18px 40px -12px rgba(56,189,248,.5), 0 0 0 1px rgba(56,189,248,.3) inset; }
+  .unit-link:hover::before { opacity:1; }
+  .unit-link:active { transform:translateY(-2px) scale(1.005); }
+  .unit-link .title { font-weight:700; font-size:16px; }
+  .unit-link .desc { color:var(--muted); font-size:14px; margin-top:3px; }
+  .unit-link .num { display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:8px; background:linear-gradient(135deg,var(--emerald-d),var(--sky-d)); font-size:13px; font-weight:700; margin-right:10px; color:#fff; box-shadow:0 4px 10px -2px rgba(16,185,129,.5); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:28px; }
+  .stat { background:linear-gradient(145deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 8px 20px -8px rgba(0,0,0,.6); transition:transform .2s; }
+  .stat:hover { transform:translateY(-3px); }
+  .stat .label { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .stat .val { font-size:26px; font-weight:800; margin-top:4px; background:linear-gradient(135deg,var(--gold),var(--rose)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .badge { font-size:11px; background:rgba(16,185,129,.2); color:var(--emerald); padding:3px 10px; border-radius:8px; font-weight:600; }
+  .tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin:22px 0; }
+  .tab { padding:10px 20px; background:none; border:none; border-bottom:2px solid transparent; cursor:pointer; font-size:14px; color:var(--muted); transition:all .2s; font-weight:500; }
+  .tab:hover { color:#fff; }
+  .tab.active { border-bottom-color:var(--emerald); color:#fff; font-weight:700; }
+  .btn { background:linear-gradient(145deg,var(--emerald),var(--emerald-d)); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:15px; cursor:pointer; font-weight:600; box-shadow:0 6px 0 -2px var(--emerald-d), 0 8px 20px -6px rgba(16,185,129,.6); transition:all .12s; position:relative; top:0; }
+  .btn:hover:not(:disabled) { top:-2px; box-shadow:0 8px 0 -2px var(--emerald-d), 0 12px 24px -6px rgba(16,185,129,.8); filter:brightness(1.1); }
+  .btn:active:not(:disabled) { top:2px; box-shadow:0 3px 0 -2px var(--emerald-d), 0 4px 12px -6px rgba(16,185,129,.6); }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+  .meta { font-size:13px; color:var(--muted); }
+  .progress { width:100%; height:10px; background:var(--bg2); border-radius:999px; overflow:hidden; margin-bottom:22px; box-shadow:inset 0 2px 4px rgba(0,0,0,.4); }
+  .progress > div { height:100%; background:linear-gradient(90deg,var(--emerald),var(--sky)); transition:width .3s; box-shadow:0 0 12px rgba(16,185,129,.7); }
+  .choice { display:block; width:100%; text-align:center; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; cursor:pointer; color:var(--ink); transition:all .18s; position:relative; top:0; }
+  .choice:hover:not(:disabled) { top:-2px; border-color:var(--sky); background:linear-gradient(145deg,var(--card2),#2d3f56); box-shadow:0 8px 18px -6px rgba(56,189,248,.5), 0 0 0 1px rgba(56,189,248,.4) inset; }
+  .choice:active:not(:disabled) { top:0; }
+  .choice.correct { background:linear-gradient(145deg,rgba(16,185,129,.25),rgba(16,185,129,.1)); border-color:var(--emerald); box-shadow:0 0 0 1px var(--emerald) inset, 0 6px 16px -6px rgba(16,185,129,.6); }
+  .choice.wrong { background:linear-gradient(145deg,rgba(244,63,94,.25),rgba(244,63,94,.1)); border-color:var(--rose); box-shadow:0 0 0 1px var(--rose) inset; }
+  .choice.faded { opacity:.4; }
+  .choice .cu { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:20px; line-height:2; }
+  .choice .cr { font-style:italic; color:var(--sky); font-size:13px; margin-top:2px; }
+  .input { width:100%; border:1px solid var(--line); border-radius:12px; padding:13px 16px; font-size:16px; font-family:inherit; outline:none; background:var(--bg2); color:var(--ink); transition:all .2s; }
+  .input:focus { border-color:var(--sky); box-shadow:0 0 0 3px rgba(56,189,248,.2); }
+  .input.urdu { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:20px; line-height:2; }
+  .feedback { border-radius:12px; padding:14px 16px; font-size:14px; margin-top:14px; animation:popIn .25s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
+  .feedback.ok { background:rgba(16,185,129,.12); border:1px solid var(--emerald); }
+  .feedback.no { background:rgba(244,63,94,.12); border:1px solid var(--rose); }
+  .feedback .head { font-weight:700; margin-bottom:6px; }
+  .feedback.ok .head { color:var(--emerald); }
+  .feedback.no .head { color:var(--rose); }
+  .vocab-row { padding:13px 18px; display:flex; gap:14px; align-items:center; transition:background .15s; }
+  .vocab-row:hover { background:rgba(56,189,248,.06); }
+  .vocab-row + .vocab-row { border-top:1px solid var(--line); }
+  .vocab-row .u { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:19px; min-width:130px; color:var(--gold); }
+  .vocab-row .r { font-style:italic; color:var(--sky); font-size:14px; flex:1; }
+  .vocab-row .e { color:var(--muted); font-size:14px; flex:1; text-align:right; }
+  .speak { background:rgba(56,189,248,.15); border:1px solid rgba(56,189,248,.3); color:var(--sky); border-radius:8px; width:34px; height:34px; cursor:pointer; font-size:15px; flex-shrink:0; transition:all .15s; display:inline-flex; align-items:center; justify-content:center; }
+  .speak:hover { background:rgba(56,189,248,.3); transform:scale(1.1); box-shadow:0 4px 12px rgba(56,189,248,.4); }
+  .speak:active { transform:scale(.95); }
+  .speak.playing { background:var(--sky); color:#0f172a; }
+  .dialog-line { background:var(--card2); border-radius:12px; padding:16px 18px 16px 56px; margin-bottom:10px; border-left:3px solid var(--violet); transition:transform .15s; position:relative; }
+  .dialog-line:hover { transform:translateX(4px); }
+  .dialog-line .u { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:21px; }
+  .dialog-line .r { font-style:italic; color:var(--sky); font-size:14px; margin-top:4px; }
+  .dialog-line .e { color:var(--muted); font-size:14px; margin-top:2px; }
+  .dialog-line .speak { position:absolute; top:12px; left:12px; }
+  .grammar { background:linear-gradient(145deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+  .grammar .h { font-weight:700; margin-bottom:6px; color:var(--gold); }
+  .grammar .b { font-size:14px; color:#cbd5e1; line-height:1.65; }
+  .token { background:var(--bg2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px 14px; cursor:pointer; transition:all .15s; position:relative; top:0; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .token .tu { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:18px; line-height:1.8; }
+  .token .tr { font-style:italic; color:var(--sky); font-size:11px; }
+  .token:hover:not(:disabled) { top:-2px; border-color:var(--gold); box-shadow:0 6px 14px -4px rgba(245,158,11,.5); background:var(--card2); }
+  .token.picked { background:linear-gradient(145deg,var(--gold),var(--gold-d)); color:#1a1a1a; border-color:var(--gold); font-weight:600; }
+  .token.picked .tr { color:#1a1a1a; }
+  .token.picked:hover:not(:disabled) { border-color:var(--rose); box-shadow:0 6px 14px -4px rgba(244,63,94,.5); }
+  .tokens { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .answer-box { min-height:70px; border:1px dashed var(--line); border-radius:12px; padding:14px; background:var(--bg2); display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  .uncle-item { padding:16px 18px 16px 60px; transition:background .15s; position:relative; }
+  .uncle-item:hover { background:rgba(167,139,250,.06); }
+  .uncle-item + .uncle-item { border-top:1px solid var(--line); }
+  .uncle-item .u { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:22px; color:var(--gold); }
+  .uncle-item .r { font-style:italic; color:var(--sky); font-size:14px; margin-top:4px; }
+  .uncle-item .e { color:var(--muted); font-size:14px; margin-top:2px; }
+  .uncle-item .speak { position:absolute; top:16px; left:16px; }
+  .section-card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .vocab-count { font-size:12px; color:var(--muted); margin-left:8px; }
+  /* Alphabet grid — fixed overlap */
+  .alpha-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; }
+  .alpha-card { background:linear-gradient(145deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px; padding:18px 14px 16px; text-align:center; transition:all .2s cubic-bezier(.34,1.56,.64,1); position:relative; top:0; }
+  .alpha-card:hover { top:-4px; border-color:var(--sky); box-shadow:0 14px 30px -10px rgba(56,189,248,.5); }
+  .alpha-card .letter { font-family:'Noto Nastaliq Urdu',serif; font-size:40px; line-height:1.6; color:var(--gold); direction:rtl; padding:12px 0 18px; min-height:90px; display:flex; align-items:center; justify-content:center; }
+  .alpha-card .name { font-weight:700; font-size:14px; margin-top:6px; color:var(--ink); }
+  .alpha-card .sound { font-size:13px; color:var(--sky); font-style:italic; margin-top:2px; }
+  .alpha-card .example { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:17px; color:var(--ink); margin-top:14px; line-height:2; padding:6px 0; }
+  .alpha-card .example-roman { font-size:12px; color:var(--muted); font-style:italic; margin-top:2px; }
+  .alpha-card .example-en { font-size:12px; color:var(--muted); margin-top:1px; }
+  .alpha-card .speak { position:absolute; top:8px; right:8px; width:28px; height:28px; font-size:13px; }
+  .alpha-card.nonconnector { border-color:rgba(244,63,94,.4); }
+  .alpha-card.nonconnector .letter { color:var(--rose); }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--muted); margin-bottom:16px; flex-wrap:wrap; }
+  .legend span { display:flex; align-items:center; gap:6px; }
+  .legend .dot { width:12px; height:12px; border-radius:4px; display:inline-block; }
+  .legend .dot.conn { background:var(--gold); }
+  .legend .dot.nonconn { background:var(--rose); }
+  @media (max-width:600px) { .grid3 { grid-template-columns:1fr; } h1 { font-size:24px; } .vocab-row { flex-wrap:wrap; } .alpha-grid { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <span class="brand">اردو</span>
+    <a onclick="showView('home')">Lessons</a>
+    <a onclick="showView('alphabet')">Alphabet</a>
+    <a onclick="showView('review')">Review</a>
+    <a onclick="showView('uncle')">Uncle Mode</a>
+  </nav>
+</header>
+<main id="app"></main>
+<script>
+// ============ AUDIO ENGINE ============
+// ============ AUDIO ENGINE ============
+// Tries Google Translate TTS first (best Urdu voice), then real audio file, then browser TTS.
+let currentAudio = null;
+let currentSpeak = null;
+
+function speak(urduText, romanText, btnEl) {
+  stopAll();
+  // 1) Try Google Translate TTS — best quality
+  const url = googleTtsUrl(urduText);
+  if (url) {
+    const audio = new Audio(url);
+    currentAudio = audio;
+    currentSpeak = null;
+    audio.addEventListener("playing", () => markPlaying(btnEl));
+    audio.addEventListener("ended", () => unmarkPlaying(btnEl));
+    audio.addEventListener("error", () => {
+      // Google blocked / failed — try real file, then browser TTS
+      unmarkPlaying(btnEl);
+      tryRealFileThenTts(urduText, romanText, btnEl);
+    });
+    audio.play().catch(() => {
+      tryRealFileThenTts(urduText, romanText, btnEl);
+    });
+    return;
+  }
+  tryRealFileThenTts(urduText, romanText, btnEl);
+}
+
+function stopAll() {
+  if (currentAudio) { try { currentAudio.pause(); } catch(e){} currentAudio = null; }
+  if (currentSpeak) { try { currentSpeak.cancel(); } catch(e){} currentSpeak = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function googleTtsUrl(text) {
+  // Google translate_tts: client=tw-ob works from browsers; tl=ur is Urdu.
+  // Limit length — endpoint struggles past ~200 chars.
+  const t = String(text).trim();
+  if (!t || t.length > 200) return null;
+  try {
+    return "https://translate.google.com/translate_tts?ie=UTF-8&q=" +
+      encodeURIComponent(t) + "&tl=ur&client=tw-ob&ttsspeed=0.8";
+  } catch { return null; }
+}
+
+function tryRealFileThenTts(urduText, romanText, btnEl) {
+  const slug = (romanText || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (slug) {
+    const audio = new Audio("audio/" + slug + ".mp3");
+    let played = false;
+    currentAudio = audio;
+    audio.addEventListener("playing", () => { played = true; markPlaying(btnEl); });
+    audio.addEventListener("ended", () => unmarkPlaying(btnEl));
+    audio.addEventListener("error", () => { if (!played) ttsSpeak(urduText, btnEl); });
+    audio.play().catch(() => { if (!played) ttsSpeak(urduText, btnEl); });
+    return;
+  }
+  ttsSpeak(urduText, btnEl);
+}
+
+function ttsSpeak(text, btnEl) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = window.speechSynthesis.getVoices();
+  const urdu = voices.find(v => /ur[-_]PK/i.test(v.lang) || /urdu/i.test(v.name));
+  const hindi = voices.find(v => /hi[-_]IN/i.test(v.lang) || /hindi/i.test(v.name));
+  const arabic = voices.find(v => /ar/i.test(v.lang));
+  if (urdu) u.voice = urdu;
+  else if (hindi) u.voice = hindi;
+  else if (arabic) u.voice = arabic;
+  u.lang = urdu ? "ur-PK" : hindi ? "hi-IN" : "ar-SA";
+  u.rate = 0.85;
+  u.onstart = () => markPlaying(btnEl);
+  u.onend = () => unmarkPlaying(btnEl);
+  u.onerror = () => unmarkPlaying(btnEl);
+  currentSpeak = window.speechSynthesis;
+  window.speechSynthesis.speak(u);
+}
+
+function markPlaying(el) { if (el) { el.classList.add("playing"); el.textContent = "⏸"; } }
+function unmarkPlaying(el) { if (el) { el.classList.remove("playing"); el.textContent = "🔊"; } }
+if (window.speechSynthesis) window.speechSynthesis.getVoices();
+function ttsSpeak(text, btnEl) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = window.speechSynthesis.getVoices();
+  const urdu = voices.find(v => /ur[-_]PK/i.test(v.lang) || /urdu/i.test(v.name));
+  const hindi = voices.find(v => /hi[-_]IN/i.test(v.lang) || /hindi/i.test(v.name));
+  const arabic = voices.find(v => /ar/i.test(v.lang));
+  if (urdu) u.voice = urdu;
+  else if (hindi) u.voice = hindi;
+  else if (arabic) u.voice = arabic;
+  u.lang = urdu ? "ur-PK" : hindi ? "hi-IN" : "ar-SA";
+  u.rate = 0.85;
+  u.onstart = () => markPlaying(btnEl);
+  u.onend = () => unmarkPlaying(btnEl);
+  u.onerror = () => unmarkPlaying(btnEl);
+  window.speechSynthesis.speak(u);
+}
+function markPlaying(el) { if (el) { el.classList.add("playing"); el.textContent = "⏸"; } }
+function unmarkPlaying(el) { if (el) { el.classList.remove("playing"); el.textContent = "🔊"; } }
+if (window.speechSynthesis) window.speechSynthesis.getVoices();
+
+// ============ ALPHABET DATA ============
+const ALPHABET = [
+  {urdu:"ا", name:"alif", sound:"a / aa", exUrdu:"آب", exRoman:"aab", exEn:"water (variant)", connector:false},
+  {urdu:"ب", name:"be", sound:"b", exUrdu:"بابا", exRoman:"baba", exEn:"father / dad", connector:true},
+  {urdu:"پ", name:"pe", sound:"p", exUrdu:"پانی", exRoman:"paani", exEn:"water", connector:true},
+  {urdu:"ت", name:"te", sound:"t (soft)", exUrdu:"تارا", exRoman:"taara", exEn:"star", connector:true},
+  {urdu:"ٹ", name:"tte", sound:"t (hard, retroflex)", exUrdu:"ٹماٹر", exRoman:"tamaatar", exEn:"tomato", connector:true},
+  {urdu:"ث", name:"se", sound:"s (like 'sun')", exUrdu:"ثابت", exRoman:"saabit", exEn:"proven", connector:true},
+  {urdu:"ج", name:"jeem", sound:"j", exUrdu:"جان", exRoman:"jaan", exEn:"life", connector:true},
+  {urdu:"چ", name:"che", sound:"ch", exUrdu:"چائے", exRoman:"chai", exEn:"tea", connector:true},
+  {urdu:"ح", name:"bari he", sound:"h (breathy)", exUrdu:"حال", exRoman:"haal", exEn:"state / condition", connector:true},
+  {urdu:"خ", name:"khe", sound:"kh (like 'loch')", exUrdu:"خوش", exRoman:"khush", exEn:"happy", connector:true},
+  {urdu:"د", name:"daal", sound:"d (soft)", exUrdu:"دل", exRoman:"dil", exEn:"heart", connector:false},
+  {urdu:"ڈ", name:"ddal", sound:"d (hard, retroflex)", exUrdu:"ڈاک", exRoman:"daak", exEn:"mail / post", connector:false},
+  {urdu:"ذ", name:"zaal", sound:"z (like 'zoo')", exUrdu:"ذکر", exRoman:"zikr", exEn:"mention / remembrance", connector:false},
+  {urdu:"ر", name:"re", sound:"r (rolled)", exUrdu:"روٹی", exRoman:"roti", exEn:"bread", connector:false},
+  {urdu:"ڑ", name:"rre", sound:"r (hard, retroflex)", exUrdu:"بڑا", exRoman:"bara", exEn:"big", connector:false},
+  {urdu:"ز", name:"ze", sound:"z", exUrdu:"زبان", exRoman:"zubaan", exEn:"tongue / language", connector:false},
+  {urdu:"ژ", name:"zhe", sound:"zh (rare, like 'measure')", exUrdu:"ژالہ", exRoman:"zhaala", exEn:"hail (rare letter)", connector:false},
+  {urdu:"س", name:"seen", sound:"s", exUrdu:"سلام", exRoman:"salaam", exEn:"peace / greeting", connector:true},
+  {urdu:"ش", name:"sheen", sound:"sh", exUrdu:"شام", exRoman:"shaam", exEn:"evening", connector:true},
+  {urdu:"ص", name:"saad", sound:"s (emphatic)", exUrdu:"صبح", exRoman:"subah", exEn:"morning", connector:true},
+  {urdu:"ض", name:"zaad", sound:"z (emphatic)", exUrdu:"ضروری", exRoman:"zaroori", exEn:"necessary", connector:true},
+  {urdu:"ط", name:"toe", sound:"t (emphatic)", exUrdu:"طبیعت", exRoman:"tabiyat", exEn:"health", connector:true},
+  {urdu:"ظ", name:"zoe", sound:"z (emphatic)", exUrdu:"ظلم", exRoman:"zulm", exEn:"cruelty", connector:true},
+  {urdu:"ع", name:"ain", sound:"a (throat)", exUrdu:"عمر", exRoman:"umar", exEn:"age", connector:true},
+  {urdu:"غ", name:"ghain", sound:"gh (like French 'r')", exUrdu:"غصہ", exRoman:"ghussa", exEn:"anger", connector:true},
+  {urdu:"ف", name:"fe", sound:"f", exUrdu:"فجر", exRoman:"fajr", exEn:"dawn", connector:true},
+  {urdu:"ق", name:"qaaf", sound:"q (deep k)", exUrdu:"قلم", exRoman:"qalam", exEn:"pen", connector:true},
+  {urdu:"ک", name:"kaaf", sound:"k", exUrdu:"کتاب", exRoman:"kitaab", exEn:"book", connector:true},
+  {urdu:"گ", name:"gaaf", sound:"g", exUrdu:"گھر", exRoman:"ghar", exEn:"house", connector:true},
+  {urdu:"ل", name:"laam", sound:"l", exUrdu:"لڑکا", exRoman:"larka", exEn:"boy", connector:true},
+  {urdu:"م", name:"meem", sound:"m", exUrdu:"ماں", exRoman:"maan", exEn:"mother", connector:true},
+  {urdu:"ن", name:"noon", sound:"n", exUrdu:"نام", exRoman:"naam", exEn:"name", connector:true},
+  {urdu:"و", name:"wao", sound:"v / w / o / u", exUrdu:"وقت", exRoman:"waqt", exEn:"time", connector:false},
+  {urdu:"ہ", name:"choti he", sound:"h (soft)", exUrdu:"ہاتھ", exRoman:"haath", exEn:"hand", connector:true},
+  {urdu:"ی", name:"ye", sound:"y / i / ee", exUrdu:"یہ", exRoman:"yeh", exEn:"this", connector:true},
+  {urdu:"ے", name:"bari ye", sound:"e (long 'ay')", exUrdu:"بڑے", exRoman:"bare", exEn:"big (plural)", connector:false},
+  {urdu:"ء", name:"hamza", sound:"glottal stop", exUrdu:"مسئلہ", exRoman:"mas'ala", exEn:"issue / problem", connector:false},
+  {urdu:"آ", name:"alif madd", sound:"aa (long)", exUrdu:"آپ", exRoman:"aap", exEn:"you (polite)", connector:false}
+];
+
+// ============ UNITS DATA ============
+const UNITS = [
+  {
+    id:"01-greetings", title:"Unit 1 — Greetings & Introductions", subtitle:"Salaam, how are you, polite forms, responses you'll hear",
+    dialogue:[
+      {urdu:"السلام علیکم", roman:"assalaamu alaikum", english:"Peace be upon you (greeting)"},
+      {urdu:"وعلیکم السلام، کیسے ہیں آپ؟", roman:"wa alaikum assalaam, kaise hain aap?", english:"And peace be upon you, how are you?"},
+      {urdu:"میں ٹھیک ہوں، شکر ہے۔ آپ سنائیے؟", roman:"main theek hoon, shukar hai. aap sunaiye?", english:"I'm fine, thanks be to God. And you?"},
+      {urdu:"الحمدللہ، میں بھی ٹھیک ہوں۔", roman:"alhamdulillah, main bhi theek hoon.", english:"Praise be to God, I'm fine too."},
+      {urdu:"آپ کا نام کیا ہے؟", roman:"aap ka naam kya hai?", english:"What is your name?"},
+      {urdu:"میرا نام احمد ہے۔ آپ کا نام؟", roman:"mera naam Ahmad hai. aap ka naam?", english:"My name is Ahmad. Your name?"},
+      {urdu:"میرا نام بلال ہے، آپ سے مل کر خوشی ہوئی۔", roman:"mera naam Bilal hai, aap se mil kar khushi hui.", english:"My name is Bilal, nice to meet you."},
+      {urdu:"آپ کہاں سے ہیں؟", roman:"aap kahan se hain?", english:"Where are you from?"},
+      {urdu:"میں انگلینڈ سے ہوں۔", roman:"main England se hoon.", english:"I'm from England."},
+      {urdu:"آپ کیا کرتے ہیں؟", roman:"aap kya karte hain?", english:"What do you do?"},
+      {urdu:"میں طالب علم ہوں۔ آپ؟", roman:"main talib-e-ilm hoon. aap?", english:"I'm a student. And you?"}
+    ],
+    vocab:[
+      {urdu:"السلام علیکم", roman:"assalaamu alaikum", english:"Peace be upon you (greeting)"},
+      {urdu:"وعلیکم السلام", roman:"wa alaikum assalaam", english:"And peace upon you (reply)"},
+      {urdu:"خوش آمدید", roman:"khush aamdeed", english:"Welcome"},
+      {urdu:"آپ", roman:"aap", english:"you (polite)"},
+      {urdu:"تم", roman:"tum", english:"you (informal)"},
+      {urdu:"تو", roman:"tu", english:"you (intimate/very informal)"},
+      {urdu:"میں", roman:"main", english:"I"},
+      {urdu:"ہم", roman:"hum", english:"we"},
+      {urdu:"وہ", roman:"woh", english:"he / she / that"},
+      {urdu:"یہ", roman:"yeh", english:"this / he / she (near)"},
+      {urdu:"نام", roman:"naam", english:"name"},
+      {urdu:"کیسے", roman:"kaise", english:"how (masc.)"},
+      {urdu:"کیسی", roman:"kaisi", english:"how (fem.)"},
+      {urdu:"ٹھیک", roman:"theek", english:"fine / okay"},
+      {urdu:"شکر", roman:"shukar", english:"thanks / gratitude"},
+      {urdu:"الحمدللہ", roman:"alhamdulillah", english:"praise be to God"},
+      {urdu:"ماشاءاللہ", roman:"mashaAllah", english:"what God has willed (praise)"},
+      {urdu:"ان شاء اللہ", roman:"inshaAllah", english:"if God wills"},
+      {urdu:"خوشی", roman:"khushi", english:"happiness"},
+      {urdu:"ملنا", roman:"milna", english:"to meet"},
+      {urdu:"آپ سے مل کر خوشی ہوئی", roman:"aap se mil kar khushi hui", english:"nice to meet you"},
+      {urdu:"آپ سنائیے", roman:"aap sunaiye", english:"and you? / please tell"},
+      {urdu:"کہاں سے", roman:"kahan se", english:"from where"},
+      {urdu:"کہاں", roman:"kahan", english:"where"},
+      {urdu:"کیا", roman:"kya", english:"what"},
+      {urdu:"کون", roman:"kaun", english:"who"},
+      {urdu:"کیوں", roman:"kyun", english:"why"},
+      {urdu:"کب", roman:"kab", english:"when"},
+      {urdu:"کتنا", roman:"kitna", english:"how much (masc.)"},
+      {urdu:"کتنی", roman:"kitni", english:"how much (fem.)"},
+      {urdu:"کتنا وقت", roman:"kitna waqt", english:"how much time"},
+      {urdu:"کہاں رہتے ہیں", roman:"kahan rehte hain", english:"where do you live?"},
+      {urdu:"رہنا", roman:"rehna", english:"to live / stay"},
+      {urdu:"رہتا ہوں", roman:"rehta hoon", english:"I live (masc.)"},
+      {urdu:"رہتی ہوں", roman:"rehti hoon", english:"I live (fem.)"},
+      {urdu:"لندن", roman:"London", english:"London"},
+      {urdu:"انگلینڈ", roman:"England", english:"England"},
+      {urdu:"پاکستان", roman:"Pakistan", english:"Pakistan"},
+      {urdu:"طالب علم", roman:"talib-e-ilm", english:"student"},
+      {urdu:"استاد", roman:"ustaad", english:"teacher (respectful)"},
+      {urdu:"کام", roman:"kaam", english:"work"},
+      {urdu:"بس چل رہا ہے", roman:"bas chal raha hai", english:"just getting by"},
+      {urdu:"ٹھیک ٹھاک ہوں", roman:"theek thaak hoon", english:"I'm alright (not great, not bad)"},
+      {urdu:"کچھ خاص نہیں", roman:"kuch khaas nahi", english:"nothing special"},
+      {urdu:"اتنا اچھا نہیں ہوں", roman:"itna achha nahi hoon", english:"I'm not doing that great"},
+      {urdu:"بس اللہ کا شکر ہے", roman:"bas Allah ka shukar hai", english:"just thankful to God"}
+    ],
+    grammar:[
+      {heading:"Aap vs tum vs tu",body:"Aap = polite/respectful (uncles, elders, strangers). Tum = informal (friends, kids). Tu = intimate/very informal — avoid with uncles. Default to aap with elders."},
+      {heading:"Hai vs hain",body:"'Hai' = is (singular). 'Hain' = is/are (plural AND polite singular). With 'aap' always use 'hain' — 'aap kaise hain?', never 'aap kaise hai'."},
+      {heading:"Mera vs meri",body:"Both mean 'my' but agree with the NOUN that follows, not the speaker. 'mera naam' (masc.) vs 'meri kitaab' (fem.)."},
+      {heading:"Question words",body:"Kya (what), kahan (where), kaun (who), kyun (why), kab (when), kitna/kitni (how much), kaise/kaisi (how). Usually sit right before the verb: 'aap kya karte hain?'"}
+    ],
+    exercises:[
+      {id:"u1-e1",type:"mcq",prompt:"You meet your uncle. Most appropriate greeting?",choices:[{u:"کیا حال ہے؟",r:"kya haal hai?"},{u:"السلام علیکم",r:"assalaamu alaikum"},{u:"کیا چل رہا ہے؟",r:"kya chal raha hai?"}],answer:"السلام علیکم",explanation:"'Assalaamu alaikum' is the standard respectful greeting for elders."},
+      {id:"u1-e2",type:"mcq",prompt:"Complete: آپ کیسے ___؟ (aap kaise ___? — polite)",choices:[{u:"ہے",r:"hai"},{u:"ہیں",r:"hain"},{u:"ہوں",r:"hoon"}],answer:"ہیں",explanation:"'Aap' is grammatically plural/polite, so it takes 'hain'."},
+      {id:"u1-e3",type:"typein",prompt:"Translate: 'My name is Ahmad.' (mera naam ahmad hai)",answer:"mera naam ahmad hai",accept:["mera naam ahmad hai","mera naam ahmed hai","mera naam ahmad hey"],explanation:"'Mera naam [X] hai.' — mera agrees with naam (masc.)."},
+      {id:"u1-e4",type:"mcq",prompt:"Correct for 'my book'? (kitaab is fem.)",choices:[{u:"میرا کتاب",r:"mera kitaab"},{u:"میری کتاب",r:"meri kitaab"},{u:"میرے کتاب",r:"mere kitaab"}],answer:"میری کتاب",explanation:"Kitaab is feminine, so 'my' becomes 'meri'."},
+      {id:"u1-e5",type:"wordorder",prompt:"Build: 'I am fine, thanks be to God.'",tokens:[{u:"میں",r:"main"},{u:"ٹھیک",r:"theek"},{u:"ہوں",r:"hoon"},{u:"شکر",r:"shukar"},{u:"ہے",r:"hai"}],answer:"میں ٹھیک ہوں شکر ہے",explanation:"Urdu is Subject-Object-Verb. 'Main theek hoon, shukar hai.'"},
+      {id:"u1-e6",type:"typein",prompt:"Reply to 'assalaamu alaikum'? (wa alaikum assalaam)",answer:"wa alaikum assalaam",accept:["wa alaikum assalaam","walaikum assalam","wa alaikum salam","walaikum salam"],explanation:"'Wa alaikum assalaam' — standard reply."},
+      {id:"u1-e7",type:"mcq",prompt:"Speaking to your friend's dad. Which 'you'?",choices:[{u:"تو",r:"tu"},{u:"تم",r:"tum"},{u:"آپ",r:"aap"}],answer:"آپ",explanation:"Always 'aap' for elders and respected adults."},
+      {id:"u1-e8",type:"fillblank",prompt:"آپ کا نام کیا ___؟ (aap ka naam kya ___?)",answer:"ہے",accept:["hai","hey","ہے"],explanation:"'Naam' is singular, so 'hai'."},
+      {id:"u1-e9",type:"mcq",prompt:"Someone asks 'آپ کہاں سے ہیں؟' (aap kahan se hain?). Best reply:",choices:[{u:"میں ٹھیک ہوں",r:"main theek hoon"},{u:"میں انگلینڈ سے ہوں",r:"main England se hoon"},{u:"میرا نام احمد ہے",r:"mera naam Ahmad hai"}],answer:"میں انگلینڈ سے ہوں",explanation:"'Kahan se hain?' = Where are you from? Answer: 'main England se hoon.'"},
+      {id:"u1-e10",type:"typein",prompt:"Translate: 'What do you do?' (polite)",answer:"aap kya karte hain",accept:["aap kya karte hain","aap kya karte hey"],explanation:"'Aap kya karte hain?' — 'karte' agrees with 'aap' (plural/polite)."},
+      {id:"u1-e11",type:"mcq",prompt:"'I'm a student' — correct?",choices:[{u:"میں طالب علم ہوں",r:"main talib-e-ilm hoon"},{u:"میں طالب علم ہے",r:"main talib-e-ilm hai"},{u:"میں طالب علم ہیں",r:"main talib-e-ilm hain"}],answer:"میں طالب علم ہوں",explanation:"'Main' takes 'hoon'."},
+      {id:"u1-e12",type:"mcq",prompt:"Reply to 'آپ کا نام کیا ہے؟' (aap ka naam kya hai?)",choices:[{u:"میں ٹھیک ہوں",r:"main theek hoon"},{u:"میرا نام بلال ہے",r:"mera naam Bilal hai"},{u:"آپ کیسے ہیں",r:"aap kaise hain"}],answer:"میرا نام بلال ہے",explanation:"'Mera naam [X] hai.'"}
+    ]
+  },
+  {
+    id:"02-family", title:"Unit 2 — Family & People", subtitle:"Mera khandaan, relatives, relationships, responses about your family",
+    dialogue:[
+      {urdu:"آپ کے گھر میں کون کون ہے؟", roman:"aap ke ghar mein kaun kaun hai?", english:"Who all is in your house?"},
+      {urdu:"میرے ماں باپ اور بھائی بہن ہیں۔", roman:"mere maan baap aur bhai behen hain.", english:"My parents, brothers and sisters are there."},
+      {urdu:"آپ کے کتنے بھائی بہن ہیں؟", roman:"aap ke kitne bhai behen hain?", english:"How many brothers and sisters do you have?"},
+      {urdu:"میرے دو بھائی اور ایک بہن ہے۔", roman:"mere do bhai aur ek behen hai.", english:"I have two brothers and one sister."},
+      {urdu:"آپ کے والد کیا کرتے ہیں؟", roman:"aap ke walid kya karte hain?", english:"What does your father do?"},
+      {urdu:"میرے والد ریٹائر ہو گئے ہیں۔", roman:"mere walid retire ho gaye hain.", english:"My father has retired."},
+      {urdu:"آپ کی شادی ہو گئی؟", roman:"aap ki shaadi ho gayi?", english:"Are you married?"},
+      {urdu:"جی نہیں، ابھی نہیں۔", roman:"ji nahi, abhi nahi.", english:"No, not yet."},
+      {urdu:"آپ کے بچے کیا کرتے ہیں؟", roman:"aap ke bachche kya karte hain?", english:"What do your children do?"}
+    ],
+    vocab:[
+      {urdu:"باپ / ابا / والد", roman:"baap / abba / walid", english:"father"},
+      {urdu:"ماں / امی / والدہ", roman:"maan / ammi / walida", english:"mother"},
+      {urdu:"ماں باپ", roman:"maan baap", english:"parents"},
+      {urdu:"بھائی", roman:"bhai", english:"brother"},
+      {urdu:"بہن", roman:"behen", english:"sister"},
+      {urdu:"بھائی بہن", roman:"bhai behen", english:"siblings"},
+      {urdu:"بیٹا", roman:"beta", english:"son"},
+      {urdu:"بیٹی", roman:"beti", english:"daughter"},
+      {urdu:"بچے", roman:"bachche", english:"children"},
+      {urdu:"لڑکا", roman:"larka", english:"boy"},
+      {urdu:"لڑکی", roman:"larki", english:"girl"},
+      {urdu:"شوہر", roman:"shohar", english:"husband"},
+      {urdu:"بیوی", roman:"biwi", english:"wife"},
+      {urdu:"دادا / نانا", roman:"dada / nana", english:"grandfather (paternal/maternal)"},
+      {urdu:"دادی / نانی", roman:"dadi / nani", english:"grandmother (paternal/maternal)"},
+      {urdu:"چچا / تایا", roman:"chacha / taya", english:"uncle (father's brother)"},
+      {urdu:"ماموں", roman:"mamoon", english:"uncle (mother's brother)"},
+      {urdu:"پھوپھی", roman:"phuphi", english:"aunt (father's sister)"},
+      {urdu:"خالہ", roman:"khala", english:"aunt (mother's sister)"},
+      {urdu:"چچی / ممانی", roman:"chachi / mamani", english:"aunt (uncle's wife)"},
+      {urdu:"کزن / بھتیجا", roman:"cousin / bhatija", english:"cousin / nephew"},
+      {urdu:"بھتیجی / بھانجی", roman:"bhatiji / bhanji", english:"niece"},
+      {urdu:"خاندان / فیملی", roman:"khandaan / family", english:"family"},
+      {urdu:"رشتہ دار", roman:"rishta daar", english:"relatives"},
+      {urdu:"شادی", roman:"shaadi", english:"marriage / wedding"},
+      {urdu:"منگنی", roman:"mangni", english:"engagement"},
+      {urdu:"طلاق", roman:"talaaq", english:"divorce"},
+      {urdu:"والدین", roman:"walidein", english:"parents (formal)"},
+      {urdu:"ریٹائر", roman:"retire", english:"retired"},
+      {urdu:"ابھی نہیں", roman:"abhi nahi", english:"not yet"},
+      {urdu:"ہو گیا / ہو گئی", roman:"ho gaya / ho gayi", english:"has happened (masc./fem.)"},
+      {urdu:"کون کون", roman:"kaun kaun", english:"who all"},
+      {urdu:"گھر والے", roman:"ghar wale", english:"family members"}
+    ],
+    grammar:[
+      {heading:"Possession: mera/meri/mere",body:"'Mera' (masc. sing.), 'meri' (fem.), 'mere' (masc. plural/polite). Agree with the noun after. 'mera baap' (masc.), 'meri maan' (fem.), 'mere do bete' (masc. plural)."},
+      {heading:"Counting people",body:"'Kitne bachche' (how many children — masc. plural). 'Kitni behnein' (how many sisters — fem. plural). The counting word matches gender."},
+      {heading:"'Ke' before plural relatives",body:"'Mere maan baap' (my parents — plural, so 'mere'). 'Mere bhai behen' (my siblings)."},
+      {heading:"Asking about others",body:"'Aap ke walid kya karte hain?' = What does your father do? Structure: aap ke + relative + kya karte hain."}
+    ],
+    exercises:[
+      {id:"u2-e1",type:"mcq",prompt:"'My mother' — correct?",choices:[{u:"میرا ماں",r:"mera maan"},{u:"میری ماں",r:"meri maan"},{u:"میرے ماں",r:"mere maan"}],answer:"میری ماں",explanation:"'Maan' is feminine, so 'meri'."},
+      {id:"u2-e2",type:"mcq",prompt:"'My brothers' (plural) — correct?",choices:[{u:"میرا بھائی",r:"mera bhai"},{u:"میری بھائی",r:"meri bhai"},{u:"میرے بھائی",r:"mere bhai"}],answer:"میرے بھائی",explanation:"Masc. plural noun takes 'mere'."},
+      {id:"u2-e3",type:"typein",prompt:"Translate: 'This is my father.'",answer:"yeh mera baap hai",accept:["yeh mera baap hai","ye mera baap hai","yeh mera abba hai"],explanation:"'Yeh mera baap hai.'"},
+      {id:"u2-e4",type:"mcq",prompt:"Your mother's brother is your...",choices:[{u:"چچا",r:"chacha"},{u:"ماموں",r:"mamoon"},{u:"دادا",r:"dada"}],answer:"ماموں",explanation:"Mother's brother = mamoon. Father's brother = chacha."},
+      {id:"u2-e5",type:"fillblank",prompt:"میری دو ___ ہیں۔ (meri do ___ hain — I have two sisters)",answer:"بہنیں",accept:["behnein","behne","بہنیں"],explanation:"'Behen' → plural 'behnein' (fem. plural)."},
+      {id:"u2-e6",type:"wordorder",prompt:"Build: 'I have two sons and one daughter.'",tokens:[{u:"میرے",r:"mere"},{u:"دو",r:"do"},{u:"بیٹے",r:"bete"},{u:"اور",r:"aur"},{u:"ایک",r:"ek"},{u:"بیٹی",r:"beti"},{u:"ہے",r:"hai"}],answer:"میرے دو بیٹے اور ایک بیٹی ہے",explanation:"'Mere do bete aur ek beti hai.'"},
+      {id:"u2-e7",type:"mcq",prompt:"Paternal grandfather = ?",choices:[{u:"نانا",r:"nana"},{u:"دادا",r:"dada"},{u:"چچا",r:"chacha"}],answer:"دادا",explanation:"Father's father = dada. Mother's father = nana."},
+      {id:"u2-e8",type:"typein",prompt:"Translate: 'Are you married?'",answer:"aap ki shaadi ho gayi",accept:["aap ki shaadi ho gayi","aap ki shadi ho gayi"],explanation:"'Aap ki shaadi ho gayi?' — 'ho gayi' (fem. to agree with shaadi)."},
+      {id:"u2-e9",type:"mcq",prompt:"'How many siblings?' — correct?",choices:[{u:"آپ کتنے بھائی بہن ہیں؟",r:"aap kitne bhai behen hain?"},{u:"آپ کیا بھائی بہن ہیں؟",r:"aap kya bhai behen hain?"},{u:"آپ کہاں بھائی بہن ہیں؟",r:"aap kahan bhai behen hain?"}],answer:"آپ کتنے بھائی بہن ہیں؟",explanation:"'Kitne' = how many (masc.)."},
+      {id:"u2-e10",type:"mcq",prompt:"Your father's sister is your...",choices:[{u:"خالہ",r:"khala"},{u:"پھوپھی",r:"phuphi"},{u:"چچی",r:"chachi"}],answer:"پھوپھی",explanation:"Father's sister = phuphi. Mother's sister = khala."},
+      {id:"u2-e11",type:"fillblank",prompt:"میرے ___ ریٹائر ہو گئے ہیں۔ (mere ___ retire ho gaye hain)",answer:"والد",accept:["walid","والد","abba","ابا"],explanation:"'Mere walid' — formal for 'my father'."},
+      {id:"u2-e12",type:"mcq",prompt:"'Not yet' — correct?",choices:[{u:"ابھی نہیں",r:"abhi nahi"},{u:"کبھی نہیں",r:"kabhi nahi"},{u:"ہاں نہیں",r:"haan nahi"}],answer:"ابھی نہیں",explanation:"'Abhi nahi' = not yet."}
+    ]
+  },
+  {
+    id:"03-house", title:"Unit 3 — The House & Things in It", subtitle:"Ghar ke kamre, samaan, ghar ke andar",
+    dialogue:[
+      {urdu:"آپ کا گھر کیسا ہے؟", roman:"aap ka ghar kaisa hai?", english:"How is your house?"},
+      {urdu:"میرا گھر بڑا اور روشن ہے۔", roman:"mera ghar bara aur roshan hai.", english:"My house is big and bright."},
+      {urdu:"گھر میں کتنے کمرے ہیں؟", roman:"ghar mein kitne kamre hain?", english:"How many rooms are in the house?"},
+      {urdu:"تین کمرے اور ایک باورچی خانہ ہے۔", roman:"teen kamre aur ek bawarchi khana hai.", english:"Three rooms and one kitchen."},
+      {urdu:"باورچی خانہ کہاں ہے؟", roman:"bawarchi khana kahan hai?", english:"Where is the kitchen?"},
+      {urdu:"دائیں طرف ہے۔", roman:"daayein taraf hai.", english:"It's on the right side."},
+      {urdu:"میز پر کتاب رکھی ہے۔", roman:"mez par kitaab rakhi hai.", english:"A book is placed on the table."},
+      {urdu:"کرسی پر بیٹھو۔", roman:"kursi par baitho.", english:"Sit on the chair."},
+      {urdu:"دروازہ بند کرو۔", roman:"darwaza band karo.", english:"Close the door."},
+      {urdu:"کھڑکی کھولو۔", roman:"khirki kholo.", english:"Open the window."}
+    ],
+    vocab:[
+      {urdu:"گھر / مکان", roman:"ghar / makaan", english:"house"},
+      {urdu:"کمرہ", roman:"kamra", english:"room"},
+      {urdu:"کمرے", roman:"kamre", english:"rooms"},
+      {urdu:"باورچی خانہ", roman:"bawarchi khana", english:"kitchen"},
+      {urdu:"باتھ روم", roman:"bathroom", english:"bathroom"},
+      {urdu:"بیٹھک", roman:"baithak", english:"sitting room / lounge"},
+      {urdu:"برآمدہ", roman:"baramda", english:"veranda"},
+      {urdu:"سیڑھیاں", roman:"seerhiyan", english:"stairs"},
+      {urdu:"چھت", roman:"chhat", english:"roof / ceiling"},
+      {urdu:"دیوار", roman:"deewar", english:"wall"},
+      {urdu:"فرش", roman:"farsh", english:"floor"},
+      {urdu:"دروازہ", roman:"darwaza", english:"door"},
+      {urdu:"کھڑکی", roman:"khirki", english:"window"},
+      {urdu:"میز", roman:"mez", english:"table"},
+      {urdu:"کرسی", roman:"kursi", english:"chair"},
+      {urdu:"بستر", roman:"bistar", english:"bed"},
+      {urdu:"صوفہ", roman:"sofa", english:"sofa"},
+      {urdu:"الماری", roman:"almari", english:"cupboard"},
+      {urdu:"پنکھا", roman:"pankha", english:"fan"},
+      {urdu:"بلب / بتی", roman:"bulb / batti", english:"bulb / light"},
+      {urdu:"چراغ", roman:"chiragh", english:"lamp"},
+      {urdu:"قالین", roman:"qaleen", english:"carpet"},
+      {urdu:"پردہ", roman:"parda", english:"curtain"},
+      {urdu:"تکیہ", roman:"takiya", english:"pillow"},
+      {urdu:"چادر", roman:"chaadar", english:"sheet / shawl"},
+      {urdu:"آئینہ", roman:"aaina", english:"mirror"},
+      {urdu:"گھڑی", roman:"ghari", english:"clock / watch"},
+      {urdu:"روشن", roman:"roshan", english:"bright / lit"},
+      {urdu:"اندھیرا", roman:"andhera", english:"dark"},
+      {urdu:"صاف", roman:"saaf", english:"clean"},
+      {urdu:"گندا", roman:"ganda", english:"dirty"},
+      {urdu:"بڑا", roman:"bara", english:"big (masc.)"},
+      {urdu:"چھوٹا", roman:"chhota", english:"small (masc.)"},
+      {urdu:"بند", roman:"band", english:"closed"},
+      {urdu:"کھلا", roman:"khula", english:"open"},
+      {urdu:"رکھنا", roman:"rakhna", english:"to keep / place"},
+      {urdu:"بیٹھنا", roman:"baithna", english:"to sit"}
+    ],
+    grammar:[
+      {heading:"'Par' = on",body:"'Mez par kitaab hai' = There is a book on the table. 'Par' means 'on/at' — postposition, comes AFTER the noun."},
+      {heading:"'Mein' = in",body:"'Ghar mein teen kamre hain' = There are three rooms in the house. 'Mein' = in/inside."},
+      {heading:"Postpositions come after",body:"English 'on the table' → Urdu 'mez par' (table on). Unlike English, the preposition follows."},
+      {heading:"Commands",body:"'Band karo' = close (informal). 'Band kijiye' = close (polite). 'Kholo' = open (informal). 'Kholiye' = open (polite). Use polite with elders."}
+    ],
+    exercises:[
+      {id:"u3-e1",type:"mcq",prompt:"'On the table' in Urdu?",choices:[{u:"میز میں",r:"mez mein"},{u:"میز پر",r:"mez par"},{u:"میز سے",r:"mez se"}],answer:"میز پر",explanation:"'Par' = on. Postposition comes after the noun."},
+      {id:"u3-e2",type:"mcq",prompt:"'In the house' in Urdu?",choices:[{u:"گھر پر",r:"ghar par"},{u:"گھر میں",r:"ghar mein"},{u:"گھر سے",r:"ghar se"}],answer:"گھر میں",explanation:"'Mein' = in."},
+      {id:"u3-e3",type:"typein",prompt:"Translate: 'Where is the kitchen?'",answer:"bawarchi khana kahan hai",accept:["bawarchi khana kahan hai","bawarchi khana kahan hey"],explanation:"'Bawarchi khana kahan hai?' — kahan = where."},
+      {id:"u3-e4",type:"mcq",prompt:"'There are three rooms' — correct?",choices:[{u:"گھر میں تین کمرہ ہیں",r:"ghar mein teen kamra hain"},{u:"گھر میں تین کمرے ہیں",r:"ghar mein teen kamre hain"},{u:"گھر پر تین کمرے ہے",r:"ghar par teen kamre hai"}],answer:"گھر میں تین کمرے ہیں",explanation:"'Kamra' → plural 'kamre', and 'hain' for plural."},
+      {id:"u3-e5",type:"fillblank",prompt:"کرسی ___ بیٹھو۔ (kursi ___ baitho — Sit on the chair)",answer:"پر",accept:["par","پر"],explanation:"'Par' = on. 'Kursi par baitho.'"},
+      {id:"u3-e6",type:"wordorder",prompt:"Build: 'There is a book on the table.'",tokens:[{u:"میز",r:"mez"},{u:"پر",r:"par"},{u:"کتاب",r:"kitaab"},{u:"ہے",r:"hai"}],answer:"میز پر کتاب ہے",explanation:"'Mez par kitaab hai.'"},
+      {id:"u3-e7",type:"mcq",prompt:"'Wall' in Urdu?",choices:[{u:"چھت",r:"chhat"},{u:"دیوار",r:"deewar"},{u:"دروازہ",r:"darwaza"}],answer:"دیوار",explanation:"'Deewar' = wall."},
+      {id:"u3-e8",type:"mcq",prompt:"'Close the door' (informal) — correct?",choices:[{u:"دروازہ بند کرو",r:"darwaza band karo"},{u:"دروازہ کھولو",r:"darwaza kholo"},{u:"دروازہ کہاں ہے",r:"darwaza kahan hai"}],answer:"دروازہ بند کرو",explanation:"'Band karo' = close."},
+      {id:"u3-e9",type:"typein",prompt:"Translate: 'My house is big and bright.'",answer:"mera ghar bara aur roshan hai",accept:["mera ghar bara aur roshan hai"],explanation:"'Mera ghar bara aur roshan hai.'"},
+      {id:"u3-e10",type:"mcq",prompt:"'Cupboard' in Urdu?",choices:[{u:"الماری",r:"almari"},{u:"میز",r:"mez"},{u:"کمرہ",r:"kamra"}],answer:"الماری",explanation:"'Almari' = cupboard."},
+      {id:"u3-e11",type:"fillblank",prompt:"کھڑکی ___ ۔ (khirki ___ — Open the window)",answer:"کھولو",accept:["kholo","کھولو"],explanation:"'Kholo' = open (informal)."},
+      {id:"u3-e12",type:"mcq",prompt:"'How many rooms?' — correct?",choices:[{u:"گھر میں کتنے کمرے ہیں؟",r:"ghar mein kitne kamre hain?"},{u:"گھر میں کیا کمرے ہیں؟",r:"ghar mein kya kamre hain?"},{u:"گھر میں کہاں کمرے ہیں؟",r:"ghar mein kahan kamre hain?"}],answer:"گھر میں کتنے کمرے ہیں؟",explanation:"'Kitne kamre' = how many rooms."}
+    ]
+  },
+  {
+    id:"04-numbers", title:"Unit 4 — Numbers, Time & Days", subtitle:"Ginti, waqt, din, mahine — full number range",
+    dialogue:[
+      {urdu:"آپ کی عمر کتنی ہے؟", roman:"aap ki umar kitni hai?", english:"How old are you?"},
+      {urdu:"میری عمر پچیس سال ہے۔", roman:"meri umar pachees saal hai.", english:"I am 25 years old."},
+      {urdu:"اب کیا وقت ہے؟", roman:"ab kya waqt hai?", english:"What time is it now?"},
+      {urdu:"پانچ بجے ہیں۔", roman:"paanch baje hain.", english:"It is 5 o'clock."},
+      {urdu:"آج کون سا دن ہے؟", roman:"aaj kaun sa din hai?", english:"What day is it today?"},
+      {urdu:"آج پیر کا دن ہے۔", roman:"aaj peer ka din hai.", english:"Today is Monday."},
+      {urdu:"کل ہفتہ ہے۔", roman:"kal hafta hai.", english:"Tomorrow is Saturday."},
+      {urdu:"آپ کا جنم دن کب ہے؟", roman:"aap ka janam din kab hai?", english:"When is your birthday?"},
+      {urdu:"میرا جنم دن دس مئی کو ہے۔", roman:"mera janam din das May ko hai.", english:"My birthday is on 10 May."}
+    ],
+    vocab:[
+      {urdu:"صفر، ایک، دو، تین", roman:"sifar, ek, do, teen", english:"0, 1, 2, 3"},
+      {urdu:"چار، پانچ، چھ، سات", roman:"chaar, paanch, chhe, saat", english:"4, 5, 6, 7"},
+      {urdu:"آٹھ، نو، دس", roman:"aath, nau, das", english:"8, 9, 10"},
+      {urdu:"گیارہ، بارہ، تیرہ", roman:"gyarah, barah, terah", english:"11, 12, 13"},
+      {urdu:"چودہ، پندرہ، سولہ", roman:"chaudah, pandrah, solah", english:"14, 15, 16"},
+      {urdu:"سترہ، اٹھارہ، انیس، بیس", roman:"satrah, atharah, unnees, bees", english:"17, 18, 19, 20"},
+      {urdu:"تیس، چالیس، پچاس", roman:"tees, chalees, pachaas", english:"30, 40, 50"},
+      {urdu:"ساٹھ، ستر، اسی", roman:"saath, sattar, assi", english:"60, 70, 80"},
+      {urdu:"نوے، سو، ہزار", roman:"navve, sau, hazaar", english:"90, 100, 1000"},
+      {urdu:"پہلا، دوسرا، تیسرا", roman:"pehla, doosra, teesra", english:"first, second, third"},
+      {urdu:"عمر", roman:"umar", english:"age"},
+      {urdu:"سال", roman:"saal", english:"year"},
+      {urdu:"مہینہ", roman:"maheena", english:"month"},
+      {urdu:"ہفتہ", roman:"hafta", english:"week / Saturday"},
+      {urdu:"دن", roman:"din", english:"day"},
+      {urdu:"گھنٹہ", roman:"ghanta", english:"hour"},
+      {urdu:"منٹ", roman:"minute", english:"minute"},
+      {urdu:"سیکنڈ", roman:"second", english:"second"},
+      {urdu:"وقت", roman:"waqt", english:"time"},
+      {urdu:"بجے", roman:"baje", english:"o'clock"},
+      {urdu:"صبح", roman:"subah", english:"morning"},
+      {urdu:"دپہر", roman:"dopahar", english:"afternoon"},
+      {urdu:"شام", roman:"shaam", english:"evening"},
+      {urdu:"رات", roman:"raat", english:"night"},
+      {urdu:"پیر", roman:"peer", english:"Monday"},
+      {urdu:"منگل", roman:"mangal", english:"Tuesday"},
+      {urdu:"بدھ", roman:"budh", english:"Wednesday"},
+      {urdu:"جمعرات", roman:"jumerat", english:"Thursday"},
+      {urdu:"جمعہ", roman:"juma", english:"Friday"},
+      {urdu:"اتوار", roman:"itwar", english:"Sunday"},
+      {urdu:"جنوری", roman:"January", english:"January"},
+      {urdu:"فروری", roman:"February", english:"February"},
+      {urdu:"مارچ", roman:"March", english:"March"},
+      {urdu:"اپریل", roman:"April", english:"April"},
+      {urdu:"مئی", roman:"May", english:"May"},
+      {urdu:"جون", roman:"June", english:"June"},
+      {urdu:"جولائی", roman:"July", english:"July"},
+      {urdu:"اگست", roman:"August", english:"August"},
+      {urdu:"ستمبر", roman:"September", english:"September"},
+      {urdu:"اکتوبر", roman:"October", english:"October"},
+      {urdu:"نومبر", roman:"November", english:"November"},
+      {urdu:"دسمبر", roman:"December", english:"December"},
+      {urdu:"آج", roman:"aaj", english:"today"},
+      {urdu:"کل", roman:"kal", english:"tomorrow / yesterday"},
+      {urdu:"پرسوں", roman:"parso", english:"day after / before"},
+      {urdu:"ابھی", roman:"abhi", english:"right now / just"},
+      {urdu:"پہلے", roman:"pehle", english:"before / earlier"},
+      {urdu:"بعد", roman:"baad", english:"after / later"},
+      {urdu:"جنم دن", roman:"janam din", english:"birthday"}
+    ],
+    grammar:[
+      {heading:"Age — the trap",body:"NEVER say 'main 25 saal hoon' (English calque). Say 'meri umar pachees saal hai' (my age 25 years is). Classic heritage-speaker giveaway."},
+      {heading:"Telling time",body:"'Paanch baje hain' = It is 5 o'clock. 'Baje' = o'clock. Always plural 'hain' with time."},
+      {heading:"Kal = tomorrow AND yesterday",body:"'Kal' means both — context/verb tense tells you. 'Kal aana' = come tomorrow. 'Kal gaya' = went yesterday."},
+      {heading:"Days + ka din",body:"'Aaj peer ka din hai' = Today is Monday. Structure: day name + ka din hai."}
+    ],
+    exercises:[
+      {id:"u4-e1",type:"mcq",prompt:"Correct way to say 'I am 25 years old'?",choices:[{u:"میں 25 سال ہوں",r:"main 25 saal hoon"},{u:"میری عمر 25 سال ہے",r:"meri umar 25 saal hai"},{u:"میں 25 سال ہے",r:"main 25 saal hai"}],answer:"میری عمر 25 سال ہے",explanation:"'Meri umar [X] saal hai.' Never 'main X saal hoon'."},
+      {id:"u4-e2",type:"mcq",prompt:"'It is 5 o'clock' — correct?",choices:[{u:"پانچ بجا ہے",r:"paanch baja hai"},{u:"پانچ بجے ہیں",r:"paanch baje hain"},{u:"پانچ بجے ہے",r:"paanch baje hai"}],answer:"پانچ بجے ہیں",explanation:"'Baje' takes plural 'hain' with time."},
+      {id:"u4-e3",type:"typein",prompt:"What day is Friday in Urdu?",answer:"juma",accept:["juma","jumma","جمعہ"],explanation:"Friday = 'Juma'."},
+      {id:"u4-e4",type:"mcq",prompt:"'Kal' means...",choices:[{u:"only tomorrow",r:"(a) sirf kal"},{u:"only yesterday",r:"(b) sirf guzra kal"},{u:"both tomorrow and yesterday",r:"(c) dono"}],answer:"both tomorrow and yesterday",explanation:"Context and verb tense disambiguate."},
+      {id:"u4-e5",type:"fillblank",prompt:"آج ___ کا دن ہے۔ (aaj ___ ka din hai — Today is Monday)",answer:"پیر",accept:["peer","پیر"],explanation:"Monday = 'peer'."},
+      {id:"u4-e6",type:"mcq",prompt:"What is '20' in Urdu?",choices:[{u:"بیس",r:"bees"},{u:"تیس",r:"tees"},{u:"پچاس",r:"pachaas"}],answer:"بیس",explanation:"20 = bees."},
+      {id:"u4-e7",type:"wordorder",prompt:"Build: 'What time is it now?'",tokens:[{u:"اب",r:"ab"},{u:"کیا",r:"kya"},{u:"وقت",r:"waqt"},{u:"ہے",r:"hai"}],answer:"اب کیا وقت ہے",explanation:"'Ab kya waqt hai?'"},
+      {id:"u4-e8",type:"mcq",prompt:"'15' in Urdu?",choices:[{u:"پندرہ",r:"pandrah"},{u:"سولہ",r:"solah"},{u:"چودہ",r:"chaudah"}],answer:"پندرہ",explanation:"15 = pandrah."},
+      {id:"u4-e9",type:"typein",prompt:"Translate: 'When is your birthday?'",answer:"aap ka janam din kab hai",accept:["aap ka janam din kab hai","aap ka janmdin kab hai"],explanation:"'Aap ka janam din kab hai?' — kab = when."},
+      {id:"u4-e10",type:"mcq",prompt:"'Day after tomorrow' in Urdu?",choices:[{u:"پرسوں",r:"parso"},{u:"آج",r:"aaj"},{u:"کل",r:"kal"}],answer:"پرسوں",explanation:"'Parso' = day after tomorrow (also day before yesterday)."},
+      {id:"u4-e11",type:"fillblank",prompt:"میرا جنم دن دس ___ کو ہے۔ (mera janam din das ___ ko hai)",answer:"مئی",accept:["may","مئی"],explanation:"May = 'May'."},
+      {id:"u4-e12",type:"mcq",prompt:"'Hour' in Urdu?",choices:[{u:"منٹ",r:"minute"},{u:"گھنٹہ",r:"ghanta"},{u:"دن",r:"din"}],answer:"گھنٹہ",explanation:"'Ghanta' = hour."}
+    ]
+  },
+  {
+    id:"05-shopping", title:"Unit 5 — Going to the Shops", subtitle:"Bazaar, qeemat, kharidari, full haggling vocabulary",
+    dialogue:[
+      {urdu:"میں بازار جا رہا ہوں۔", roman:"main bazaar ja raha hoon.", english:"I am going to the market."},
+      {urdu:"کہاں جا رہے ہیں؟", roman:"kahan ja rahe hain?", english:"Where are you going?"},
+      {urdu:"بازار سے کچھ لینا ہے۔", roman:"bazaar se kuch lena hai.", english:"I have to buy something from the market."},
+      {urdu:"یہ کتنے کا ہے؟", roman:"yeh kitne ka hai?", english:"How much is this?"},
+      {urdu:"یہ پچاس روپے کا ہے۔", roman:"yeh pachaas rupay ka hai.", english:"This is 50 rupees."},
+      {urdu:"تھوڑا سستا کرو۔", roman:"thoda sasta karo.", english:"Make it a bit cheaper."},
+      {urdu:"نہیں، یہ تو مہنگا ہے۔", roman:"nahi, yeh to mehnga hai.", english:"No, this is expensive."},
+      {urdu:"ٹھیک ہے، چالیس میں دو۔", roman:"theek hai, chalees mein do.", english:"Okay, give it for 40."},
+      {urdu:"مجھے دو کلو چاول چاہیے۔", roman:"mujhe do kilo chawal chahiye.", english:"I want two kilos of rice."},
+      {urdu:"اور کچھ چاہیے؟", roman:"aur kuch chahiye?", english:"Anything else?"},
+      {urdu:"نہیں، بس اتنا ہی۔", roman:"nahi, bas itna hi.", english:"No, that's all."}
+    ],
+    vocab:[
+      {urdu:"بازار", roman:"bazaar", english:"market"},
+      {urdu:"دکان", roman:"dukaan", english:"shop"},
+      {urdu:"دکاندار", roman:"dukaandar", english:"shopkeeper"},
+      {urdu:"گاہک", roman:"gahak", english:"customer"},
+      {urdu:"قیمت", roman:"qeemat", english:"price"},
+      {urdu:"روپیہ / روپے", roman:"rupya / rupay", english:"rupee / rupees"},
+      {urdu:"پیسے", roman:"paise", english:"money"},
+      {urdu:"پونڈ", roman:"pound", english:"pound (£)"},
+      {urdu:"سستا", roman:"sasta", english:"cheap"},
+      {urdu:"مہنگا", roman:"mehnga", english:"expensive"},
+      {urdu:"تھوڑا", roman:"thoda", english:"a little"},
+      {urdu:"بہت", roman:"bohat", english:"very / a lot"},
+      {urdu:"کلو", roman:"kilo", english:"kilo"},
+      {urdu:"گرام", roman:"gram", english:"gram"},
+      {urdu:"لیٹر", roman:"litre", english:"litre"},
+      {urdu:"چاول", roman:"chawal", english:"rice"},
+      {urdu:"آٹا", roman:"aata", english:"flour"},
+      {urdu:"دودھ", roman:"doodh", english:"milk"},
+      {urdu:"چینی", roman:"cheeni", english:"sugar"},
+      {urdu:"نمک", roman:"namak", english:"salt"},
+      {urdu:"تیل", roman:"teil", english:"oil"},
+      {urdu:"چائے کی پتی", roman:"chai ki patti", english:"tea leaves"},
+      {urdu:"دال", roman:"daal", english:"lentils"},
+      {urdu:"سبزی", roman:"sabzi", english:"vegetable"},
+      {urdu:"پھل", roman:"phal", english:"fruit"},
+      {urdu:"آم", roman:"aam", english:"mango"},
+      {urdu:"کیلا", roman:"kela", english:"banana"},
+      {urdu:"سیب", roman:"saib", english:"apple"},
+      {urdu:"تماتر", roman:"tamaatar", english:"tomato"},
+      {urdu:"پیاز", roman:"pyaaz", english:"onion"},
+      {urdu:"آلو", roman:"aalu", english:"potato"},
+      {urdu:"چکن", roman:"chicken", english:"chicken"},
+      {urdu:"گوشت", roman:"gosht", english:"meat"},
+      {urdu:"مچھلی", roman:"machhli", english:"fish"},
+      {urdu:"انڈے", roman:"anday", english:"eggs"},
+      {urdu:"روٹی", roman:"roti", english:"bread"},
+      {urdu:"چاہیے", roman:"chahiye", english:"want / need"},
+      {urdu:"لینا", roman:"lena", english:"to take / buy"},
+      {urdu:"دینا", roman:"dena", english:"to give"},
+      {urdu:"خریدنا", roman:"khareedna", english:"to buy"},
+      {urdu:"بیچنا", roman:"bechna", english:"to sell"},
+      {urdu:"اور کچھ", roman:"aur kuch", english:"anything else"},
+      {urdu:"بس اتنا ہی", roman:"bas itna hi", english:"that's all"},
+      {urdu:"رکھیے", roman:"rakhiye", english:"keep the change"}
+    ],
+    grammar:[
+      {heading:"'Chahiye' = want/need",body:"'Mujhe [X] chahiye' = I want [X]. 'Mujhe' = to me (oblique of 'main'). The thing wanted comes before 'chahiye'."},
+      {heading:"'Ja raha hoon' = I am going",body:"Present continuous: verb stem + raha/rahi/rahe + hoon/ho/hain. 'Main ja raha hoon' (masc.) / 'main ja rahi hoon' (fem.)."},
+      {heading:"Bargaining phrases",body:"'Thoda sasta karo' = make it a bit cheaper. 'Yeh kitne ka hai?' = how much is this? 'Chalees mein do' = give it for 40."},
+      {heading:"'Aur kuch?' = anything else?",body:"Shopkeeper asks 'aur kuch chahiye?' You reply 'nahi, bas itna hi' = no, that's all."}
+    ],
+    exercises:[
+      {id:"u5-e1",type:"mcq",prompt:"'How much is this?' — correct?",choices:[{u:"یہ کیا ہے؟",r:"yeh kya hai?"},{u:"یہ کتنے کا ہے؟",r:"yeh kitne ka hai?"},{u:"یہ کہاں ہے؟",r:"yeh kahan hai?"}],answer:"یہ کتنے کا ہے؟",explanation:"'Yeh kitne ka hai?' = How much is this?"},
+      {id:"u5-e2",type:"mcq",prompt:"A female speaker says 'I am going':",choices:[{u:"میں جا رہا ہوں",r:"main ja raha hoon"},{u:"میں جا رہی ہوں",r:"main ja rahi hoon"},{u:"میں جا رہے ہوں",r:"main ja rahe hoon"}],answer:"میں جا رہی ہوں",explanation:"Feminine speaker uses 'rahi'."},
+      {id:"u5-e3",type:"typein",prompt:"Translate: 'I want two kilos of rice.'",answer:"mujhe do kilo chawal chahiye",accept:["mujhe do kilo chawal chahiye","mujhe 2 kilo chawal chahiye"],explanation:"'Mujhe do kilo chawal chahiye.'"},
+      {id:"u5-e4",type:"mcq",prompt:"'Expensive' in Urdu?",choices:[{u:"سستا",r:"sasta"},{u:"مہنگا",r:"mehnga"},{u:"اچھا",r:"achha"}],answer:"مہنگا",explanation:"'Mehnga' = expensive. 'Sasta' = cheap."},
+      {id:"u5-e5",type:"fillblank",prompt:"تھوڑا ___ کرو۔ (thoda ___ karo — Make it a bit cheaper)",answer:"سستا",accept:["sasta","سستا"],explanation:"'Thoda sasta karo' — bargaining phrase."},
+      {id:"u5-e6",type:"wordorder",prompt:"Build: 'I am going to the market.'",tokens:[{u:"میں",r:"main"},{u:"بازار",r:"bazaar"},{u:"جا",r:"ja"},{u:"رہا",r:"raha"},{u:"ہوں",r:"hoon"}],answer:"میں بازار جا رہا ہوں",explanation:"'Main bazaar ja raha hoon.'"},
+      {id:"u5-e7",type:"mcq",prompt:"'Mujhe paani chahiye' means:",choices:[{u:"I have water",r:"mere paas paani hai"},{u:"I want water",r:"mujhe paani chahiye"},{u:"Water is here",r:"paani yahan hai"}],answer:"I want water",explanation:"'Mujhe [X] chahiye' = I want [X]."},
+      {id:"u5-e8",type:"mcq",prompt:"'That's all' — correct?",choices:[{u:"بس اتنا ہی",r:"bas itna hi"},{u:"اور کچھ",r:"aur kuch"},{u:"بہت اچھا",r:"bohat achha"}],answer:"بس اتنا ہی",explanation:"'Bas itna hi' = that's all."},
+      {id:"u5-e9",type:"typein",prompt:"Translate: 'Anything else?'",answer:"aur kuch chahiye",accept:["aur kuch chahiye","aur kuch chahiyay"],explanation:"'Aur kuch chahiye?'"},
+      {id:"u5-e10",type:"mcq",prompt:"'Onion' in Urdu?",choices:[{u:"پیاز",r:"pyaaz"},{u:"آلو",r:"aalu"},{u:"تماتر",r:"tamaatar"}],answer:"پیاز",explanation:"'Pyaaz' = onion."},
+      {id:"u5-e11",type:"fillblank",prompt:"میں بازار ___ رہا ہوں۔ (main bazaar ___ raha hoon)",answer:"جا",accept:["ja","جا"],explanation:"'Ja raha hoon' = am going."},
+      {id:"u5-e12",type:"mcq",prompt:"'Shopkeeper' in Urdu?",choices:[{u:"گاہک",r:"gahak"},{u:"دکاندار",r:"dukaandar"},{u:"بازار",r:"bazaar"}],answer:"دکاندار",explanation:"'Dukaandar' = shopkeeper."}
+    ]
+  },
+  {
+    id:"06-food", title:"Unit 6 — Food & Eating", subtitle:"Khana, peena, restaurant, full menu vocabulary",
+    dialogue:[
+      {urdu:"مجھے بھوک لگی ہے۔", roman:"mujhe bhook lagi hai.", english:"I am hungry."},
+      {urdu:"مجھے پیاس بھی لگی ہے۔", roman:"mujhe pyaas bhi lagi hai.", english:"I'm thirsty too."},
+      {urdu:"کیا کھانا ہے؟", roman:"kya khana hai?", english:"What is there to eat?"},
+      {urdu:"مجھے چائے چاہیے۔", roman:"mujhe chai chahiye.", english:"I want tea."},
+      {urdu:"یہ کھانا بہت اچھا ہے۔", roman:"yeh khana bohat achha hai.", english:"This food is very good."},
+      {urdu:"مزید چاہیے؟", roman:"mazeed chahiye?", english:"Want more?"},
+      {urdu:"نہیں شکریہ، پیٹ بھر گیا۔", roman:"nahi shukriya, pait bhar gaya.", english:"No thanks, I'm full."},
+      {urdu:"میں گوشت نہیں کھاتا۔", roman:"main gosht nahi khata.", english:"I don't eat meat. (masc.)"},
+      {urdu:"پانی لاؤ۔", roman:"paani lao.", english:"Bring water."},
+      {urdu:"کھانا تیار ہے۔", roman:"khana tayyar hai.", english:"The food is ready."}
+    ],
+    vocab:[
+      {urdu:"کھانا", roman:"khana", english:"food / to eat"},
+      {urdu:"پینا", roman:"peena", english:"to drink"},
+      {urdu:"ناشتہ", roman:"nashta", english:"breakfast"},
+      {urdu:"دوپہر کا کھانا", roman:"dopahar ka khana", english:"lunch"},
+      {urdu:"رات کا کھانا", roman:"raat ka khana", english:"dinner"},
+      {urdu:"چائے", roman:"chai", english:"tea"},
+      {urdu:"کافی", roman:"coffee", english:"coffee"},
+      {urdu:"پانی", roman:"paani", english:"water"},
+      {urdu:"دودھ", roman:"doodh", english:"milk"},
+      {urdu:"جوس", roman:"juice", english:"juice"},
+      {urdu:"روٹی", roman:"roti", english:"bread / flatbread"},
+      {urdu:"نان", roman:"naan", english:"naan bread"},
+      {urdu:"چاول", roman:"chawal", english:"rice"},
+      {urdu:"گوشت", roman:"gosht", english:"meat"},
+      {urdu:"مرغی", roman:"murghi", english:"chicken"},
+      {urdu:"مچھلی", roman:"machhli", english:"fish"},
+      {urdu:"سبزی", roman:"sabzi", english:"vegetable"},
+      {urdu:"آلو", roman:"aalu", english:"potato"},
+      {urdu:"دال", roman:"daal", english:"lentils"},
+      {urdu:"چنا", roman:"chana", english:"chickpeas"},
+      {urdu:"انڈا", roman:"anda", english:"egg"},
+      {urdu:"نمک", roman:"namak", english:"salt"},
+      {urdu:"مرچ", roman:"mirch", english:"chilli / pepper"},
+      {urdu:"مسالہ", roman:"masala", english:"spice"},
+      {urdu:"تیز", roman:"teez", english:"spicy / hot"},
+      {urdu:"میٹھا", roman:"meetha", english:"sweet"},
+      {urdu:"کھٹا", roman:"khatta", english:"sour"},
+      {urdu:"نمکین", roman:"namkeen", english:"salty"},
+      {urdu:"تازہ", roman:"taaza", english:"fresh"},
+      {urdu:"باسی", roman:"baasi", english:"stale"},
+      {urdu:"گرم", roman:"garam", english:"hot (temperature)"},
+      {urdu:"ٹھنڈا", roman:"thanda", english:"cold"},
+      {urdu:"بھوک", roman:"bhook", english:"hunger"},
+      {urdu:"پیاس", roman:"pyaas", english:"thirst"},
+      {urdu:"پیٹ", roman:"pait", english:"stomach"},
+      {urdu:"مزید", roman:"mazeed", english:"more"},
+      {urdu:"بس", roman:"bas", english:"enough"},
+      {urdu:"تیار", roman:"tayyar", english:"ready"},
+      {urdu:"لانا", roman:"laana", english:"to bring"},
+      {urdu:"کھلانا", roman:"khilana", english:"to feed"},
+      {urdu:"پکانا", roman:"pakana", english:"to cook"}
+    ],
+    grammar:[
+      {heading:"'Mujhe bhook lagi hai'",body:"= I am hungry (lit. hunger has struck me). 'Mujhe pyaas lagi hai' = I am thirsty. The 'mujhe' construction is everywhere."},
+      {heading:"'Khata' vs 'khati'",body:"'Main khata hoon' (masc.) / 'main khati hoon' (fem.). Habitual present verb agrees with speaker's gender."},
+      {heading:"Negation with 'nahi'",body:"'Main gosht nahi khata' = I don't eat meat. 'Nahi' comes right before the verb."},
+      {heading:"'Pait bhar gaya' = I'm full",body:"Lit. stomach filled. 'Mazeed nahi chahiye, pait bhar gaya.'"}
+    ],
+    exercises:[
+      {id:"u6-e1",type:"mcq",prompt:"'I am hungry' — correct?",choices:[{u:"میں بھوک ہوں",r:"main bhook hoon"},{u:"مجھے بھوک لگی ہے",r:"mujhe bhook lagi hai"},{u:"میں بھوکا ہوں",r:"main bhooka hoon"}],answer:"مجھے بھوک لگی ہے",explanation:"'Mujhe bhook lagi hai' is the standard idiom."},
+      {id:"u6-e2",type:"mcq",prompt:"A female speaker says 'I don't eat meat':",choices:[{u:"میں گوشت نہیں کھاتا",r:"main gosht nahi khata"},{u:"میں گوشت نہیں کھاتی",r:"main gosht nahi khati"},{u:"میں گوشت نہیں کھاتے",r:"main gosht nahi khate"}],answer:"میں گوشت نہیں کھاتی",explanation:"Feminine speaker uses 'khati'."},
+      {id:"u6-e3",type:"typein",prompt:"Translate: 'I want tea.'",answer:"mujhe chai chahiye",accept:["mujhe chai chahiye","mujhe chaye chahiye"],explanation:"'Mujhe chai chahiye.'"},
+      {id:"u6-e4",type:"mcq",prompt:"'Bring water' — correct?",choices:[{u:"پانی لاؤ",r:"paani lao"},{u:"پانی کھاؤ",r:"paani khao"},{u:"پانی جاؤ",r:"paani jao"}],answer:"پانی لاؤ",explanation:"'Laao' = bring."},
+      {id:"u6-e5",type:"fillblank",prompt:"یہ کھانا بہت ___ ہے۔ (yeh khana bohat ___ hai)",answer:"اچھا",accept:["achha","acha","اچھا"],explanation:"'Achha' = good (masc.)."},
+      {id:"u6-e6",type:"wordorder",prompt:"Build: 'What is there to eat?'",tokens:[{u:"کیا",r:"kya"},{u:"کھانا",r:"khana"},{u:"ہے",r:"hai"}],answer:"کیا کھانا ہے",explanation:"'Kya khana hai?'"},
+      {id:"u6-e7",type:"mcq",prompt:"'Chicken' in Urdu?",choices:[{u:"گوشت",r:"gosht"},{u:"مرغی",r:"murghi"},{u:"سبزی",r:"sabzi"}],answer:"مرغی",explanation:"'Murghi' = chicken."},
+      {id:"u6-e8",type:"mcq",prompt:"'I'm full' — correct?",choices:[{u:"پیٹ بھر گیا",r:"pait bhar gaya"},{u:"مجھے بھوک لگی",r:"mujhe bhook lagi"},{u:"پانی پی لو",r:"paani pi lo"}],answer:"پیٹ بھر گیا",explanation:"'Pait bhar gaya' = stomach filled / I'm full."},
+      {id:"u6-e9",type:"typein",prompt:"Translate: 'The food is ready.'",answer:"khana tayyar hai",accept:["khana tayyar hai","khana taiyar hai"],explanation:"'Khana tayyar hai.'"},
+      {id:"u6-e10",type:"mcq",prompt:"'Spicy' in Urdu?",choices:[{u:"میٹھا",r:"meetha"},{u:"تیز",r:"teez"},{u:"نمکین",r:"namkeen"}],answer:"تیز",explanation:"'Teez' = spicy/hot."},
+      {id:"u6-e11",type:"fillblank",prompt:"مجھے ___ لگی ہے۔ (mujhe ___ lagi hai — I'm thirsty)",answer:"پیاس",accept:["pyaas","پیاس"],explanation:"'Mujhe pyaas lagi hai' = I'm thirsty."},
+      {id:"u6-e12",type:"mcq",prompt:"'Breakfast' in Urdu?",choices:[{u:"ناشتہ",r:"nashta"},{u:"دوپہر کا کھانا",r:"dopahar ka khana"},{u:"رات کا کھانا",r:"raat ka khana"}],answer:"ناشتہ",explanation:"'Nashta' = breakfast."}
+    ]
+  },
+  {
+    id:"07-directions", title:"Unit 7 — Directions & Prepositions", subtitle:"Kahan, seedha, baayein, daayein, full direction vocabulary",
+    dialogue:[
+      {urdu:"مسجد کہاں ہے؟", roman:"masjid kahan hai?", english:"Where is the mosque?"},
+      {urdu:"سیدھا جاؤ، پھر بائیں مڑو۔", roman:"seedha jao, phir baayein mudo.", english:"Go straight, then turn left."},
+      {urdu:"دائیں طرف دکان ہے۔", roman:"daayein taraf dukaan hai.", english:"There is a shop on the right side."},
+      {urdu:"یہ گھر کے قریب ہے۔", roman:"yeh ghar ke qareeb hai.", english:"This is near the house."},
+      {urdu:"وہ بہت دور ہے۔", roman:"woh bohat door hai.", english:"That is very far."},
+      {urdu:"میرے سامنے بیٹھو۔", roman:"mere saamne baitho.", english:"Sit in front of me."},
+      {urdu:"کتنے منٹ لگیں گے؟", roman:"kitne minute lagenge?", english:"How many minutes will it take?"},
+      {urdu:"دس منٹ لگیں گے۔", roman:"das minute lagenge.", english:"It will take 10 minutes."},
+      {urdu:"یہاں سے کتنی دور ہے؟", roman:"yahan se kitni door hai?", english:"How far is it from here?"},
+      {urdu:"زیادہ دور نہیں ہے۔", roman:"zyada door nahi hai.", english:"It's not very far."}
+    ],
+    vocab:[
+      {urdu:"کہاں", roman:"kahan", english:"where"},
+      {urdu:"یہاں", roman:"yahan", english:"here"},
+      {urdu:"وہاں", roman:"wahan", english:"there"},
+      {urdu:"سیدھا", roman:"seedha", english:"straight"},
+      {urdu:"بائیں", roman:"baayein", english:"left"},
+      {urdu:"دائیں", roman:"daayein", english:"right"},
+      {urdu:"مڑو / مڑیں", roman:"mudo / muden", english:"turn"},
+      {urdu:"قریب", roman:"qareeb", english:"near"},
+      {urdu:"دور", roman:"door", english:"far"},
+      {urdu:"سامنے", roman:"saamne", english:"in front of"},
+      {urdu:"پیچھے", roman:"peeche", english:"behind"},
+      {urdu:"اوپر", roman:"oopar", english:"above / up"},
+      {urdu:"نیچے", roman:"neeche", english:"below / down"},
+      {urdu:"اندر", roman:"andar", english:"inside"},
+      {urdu:"باہر", roman:"baahar", english:"outside"},
+      {urdu:"طرف", roman:"taraf", english:"side / direction"},
+      {urdu:"درمیان", roman:"darmiyan", english:"middle / between"},
+      {urdu:"ساتھ", roman:"saath", english:"with / beside"},
+      {urdu:"پاس", roman:"paas", english:"near / beside"},
+      {urdu:"زمین", roman:"zameen", english:"ground / floor"},
+      {urdu:"چوراہا", roman:"chauraha", english:"crossroads"},
+      {urdu:"سڑک", roman:"sarak", english:"road"},
+      {urdu:"گلی", roman:"gali", english:"street / lane"},
+      {urdu:"پل", roman:"pul", english:"bridge"},
+      {urdu:"بس اسٹاپ", roman:"bus stop", english:"bus stop"},
+      {urdu:"ٹرین اسٹیشن", roman:"train station", english:"train station"},
+      {urdu:"ہوائی اڈہ", roman:"hawai adda", english:"airport"},
+      {urdu:"ہسپتال", roman:"hospital", english:"hospital"},
+      {urdu:"مسجد", roman:"masjid", english:"mosque"},
+      {urdu:"دکان", roman:"dukaan", english:"shop"},
+      {urdu:"بینک", roman:"bank", english:"bank"},
+      {urdu:"پارک", roman:"park", english:"park"},
+      {urdu:"کتنے منٹ", roman:"kitne minute", english:"how many minutes"},
+      {urdu:"لگنا", roman:"lagna", english:"to take (time)"},
+      {urdu:"زیادہ", roman:"zyada", english:"more / very"},
+      {urdu:"تھوڑا", roman:"thoda", english:"a little"},
+      {urdu:"آسانی سے", roman:"aasaani se", english:"easily"},
+      {urdu:"مشکل سے", roman:"mushkil se", english:"with difficulty"}
+    ],
+    grammar:[
+      {heading:"Postpositions with 'ke'",body:"'Ghar ke qareeb' = near the house. 'Mere saamne' = in front of me. Many postpositions take 'ke' before them: 'ke qareeb', 'ke saamne', 'ke peeche'."},
+      {heading:"Direction words are postpositions",body:"'Baayein taraf' = on the left side. 'Daayein taraf' = on the right. 'Taraf' = side/direction, comes after."},
+      {heading:"'Kahan' = where",body:"'Masjid kahan hai?' = Where is the mosque? 'Kahan' always comes before 'hai' in questions."},
+      {heading:"'Lagega/lagenge' = will take",body:"'Kitne minute lagenge?' = how many minutes will it take? 'Das minute lagenge' = 10 minutes."}
+    ],
+    exercises:[
+      {id:"u7-e1",type:"mcq",prompt:"'Turn left' — correct?",choices:[{u:"بائیں مڑو",r:"baayein mudo"},{u:"دائیں مڑو",r:"daayein mudo"},{u:"سیدھا مڑو",r:"seedha mudo"}],answer:"بائیں مڑو",explanation:"'Baayein' = left. 'Mudo' = turn."},
+      {id:"u7-e2",type:"mcq",prompt:"'Near the house' — correct?",choices:[{u:"گھر کے قریب",r:"ghar ke qareeb"},{u:"گھر پر قریب",r:"ghar par qareeb"},{u:"گھر میں قریب",r:"ghar mein qareeb"}],answer:"گھر کے قریب",explanation:"'Ghar ke qareeb' — 'ke' links the postposition."},
+      {id:"u7-e3",type:"typein",prompt:"Translate: 'Where is the mosque?'",answer:"masjid kahan hai",accept:["masjid kahan hai","masjid kahan hey"],explanation:"'Masjid kahan hai?'"},
+      {id:"u7-e4",type:"mcq",prompt:"'Behind' in Urdu?",choices:[{u:"سامنے",r:"saamne"},{u:"پیچھے",r:"peeche"},{u:"اوپر",r:"oopar"}],answer:"پیچھے",explanation:"'Peeche' = behind."},
+      {id:"u7-e5",type:"fillblank",prompt:"وہ بہت ___ ہے۔ (woh bohat ___ hai — That is very far)",answer:"دور",accept:["door","دور"],explanation:"'Door' = far."},
+      {id:"u7-e6",type:"wordorder",prompt:"Build: 'Go straight, then turn left.'",tokens:[{u:"سیدھا",r:"seedha"},{u:"جاؤ",r:"jao"},{u:"پھر",r:"phir"},{u:"بائیں",r:"baayein"},{u:"مڑو",r:"mudo"}],answer:"سیدھا جاؤ پھر بائیں مڑو",explanation:"'Seedha jao, phir baayein mudo.'"},
+      {id:"u7-e7",type:"mcq",prompt:"'Inside' in Urdu?",choices:[{u:"باہر",r:"baahar"},{u:"اندر",r:"andar"},{u:"اوپر",r:"oopar"}],answer:"اندر",explanation:"'Andar' = inside."},
+      {id:"u7-e8",type:"mcq",prompt:"'How far is it from here?' — correct?",choices:[{u:"یہاں سے کتنی دور ہے؟",r:"yahan se kitni door hai?"},{u:"یہاں کہاں دور ہے؟",r:"yahan kahan door hai?"},{u:"یہاں سے کیا ہے؟",r:"yahan se kya hai?"}],answer:"یہاں سے کتنی دور ہے؟",explanation:"'Yahan se kitni door hai?'"},
+      {id:"u7-e9",type:"typein",prompt:"Translate: 'It will take 10 minutes.'",answer:"das minute lagenge",accept:["das minute lagenge","10 minute lagenge"],explanation:"'Das minute lagenge.'"},
+      {id:"u7-e10",type:"mcq",prompt:"'Road' in Urdu?",choices:[{u:"گلی",r:"gali"},{u:"سڑک",r:"sarak"},{u:"پل",r:"pul"}],answer:"سڑک",explanation:"'Sarak' = road."},
+      {id:"u7-e11",type:"fillblank",prompt:"وہ گھر کے ___ ہے۔ (woh ghar ke ___ hai — It is near the house)",answer:"قریب",accept:["qareeb","قریب"],explanation:"'Qareeb' = near."},
+      {id:"u7-e12",type:"mcq",prompt:"'Crossroads' in Urdu?",choices:[{u:"چوراہا",r:"chauraha"},{u:"سڑک",r:"sarak"},{u:"گلی",r:"gali"}],answer:"چوراہا",explanation:"'Chauraha' = crossroads."}
+    ]
+  },
+  {
+    id:"08-routine", title:"Unit 8 — Daily Routine", subtitle:"Subah, dopahar, shaam, raat, full day vocabulary",
+    dialogue:[
+      {urdu:"آپ روز کیا کرتے ہیں؟", roman:"aap roz kya karte hain?", english:"What do you do every day?"},
+      {urdu:"میں صبح چھ بجے اٹھتا ہوں۔", roman:"main subah chhe baje uthta hoon.", english:"I wake up at 6 in the morning."},
+      {urdu:"پھر میں ناشتہ کرتا ہوں۔", roman:"phir main nashta karta hoon.", english:"Then I have breakfast."},
+      {urdu:"میں دفتر جاتا ہوں۔", roman:"main daftar jata hoon.", english:"I go to the office."},
+      {urdu:"دوپہر کو کھانا کھاتا ہوں۔", roman:"dopahar ko khana khata hoon.", english:"At midday I eat lunch."},
+      {urdu:"شام کو میں گھر آتا ہوں۔", roman:"shaam ko main ghar aata hoon.", english:"In the evening I come home."},
+      {urdu:"رات کو میں سوتا ہوں۔", roman:"raat ko main sota hoon.", english:"At night I sleep."},
+      {urdu:"آپ کے دن میں کتنے گھنٹے کام کرتے ہیں؟", roman:"aap ke din mein kitne ghante kaam karte hain?", english:"How many hours a day do you work?"},
+      {urdu:"آٹھ گھنٹے کام کرتا ہوں۔", roman:"aath ghante kaam karta hoon.", english:"I work 8 hours."},
+      {urdu:"آپ چھٹی کے دن کیا کرتے ہیں؟", roman:"aap chhutti ke din kya karte hain?", english:"What do you do on your day off?"}
+    ],
+    vocab:[
+      {urdu:"صبح", roman:"subah", english:"morning"},
+      {urdu:"دپہر", roman:"dopahar", english:"afternoon"},
+      {urdu:"شام", roman:"shaam", english:"evening"},
+      {urdu:"رات", roman:"raat", english:"night"},
+      {urdu:"روز / ہر روز", roman:"roz / har roz", english:"every day"},
+      {urdu:"ہر", roman:"har", english:"every"},
+      {urdu:"اٹھنا", roman:"uthna", english:"to wake up"},
+      {urdu:"ناشتہ", roman:"nashta", english:"breakfast"},
+      {urdu:"دفتر", roman:"daftar", english:"office"},
+      {urdu:"کام", roman:"kaam", english:"work"},
+      {urdu:"کام کرنا", roman:"kaam karna", english:"to work"},
+      {urdu:"سونا", roman:"sona", english:"to sleep"},
+      {urdu:"پڑھنا", roman:"parhna", english:"to read / study"},
+      {urdu:"لکھنا", roman:"likhna", english:"to write"},
+      {urdu:"دھونا", roman:"dhona", english:"to wash"},
+      {urdu:"نہانا", roman:"nahana", english:"to bathe / shower"},
+      {urdu:"پہننا", roman:"pehenna", english:"to wear"},
+      {urdu:"بدلنا", roman:"badalna", english:"to change"},
+      {urdu:"کپڑے", roman:"kapre", english:"clothes"},
+      {urdu:"چھٹی", roman:"chhutti", english:"holiday / day off"},
+      {urdu:"گھنٹہ", roman:"ghanta", english:"hour"},
+      {urdu:"آٹھ", roman:"aath", english:"eight"},
+      {urdu:"آنا", roman:"aana", english:"to come"},
+      {urdu:"جانا", roman:"jana", english:"to go"},
+      {urdu:"کرنا", roman:"karna", english:"to do"},
+      {urdu:"پھر", roman:"phir", english:"then"},
+      {urdu:"پہلے", roman:"pehle", english:"before / first"},
+      {urdu:"بعد", roman:"baad", english:"after"},
+      {urdu:"جلدی", roman:"jaldi", english:"early / quickly"},
+      {urdu:"دیر", roman:"der", english:"late"},
+      {urdu:"تھکنا", roman:"thakna", english:"to get tired"},
+      {urdu:"آرام", roman:"aaraam", english:"rest"},
+      {urdu:"آرام کرنا", roman:"aaraam karna", english:"to rest"},
+      {urdu:"صبح کو", roman:"subah ko", english:"in the morning"},
+      {urdu:"دوپہر کو", roman:"dopahar ko", english:"in the afternoon"},
+      {urdu:"شام کو", roman:"shaam ko", english:"in the evening"},
+      {urdu:"رات کو", roman:"raat ko", english:"at night"},
+      {urdu:"چل رہا ہے", roman:"chal raha hai", english:"it's going (okay)"},
+      {urdu:"بس یونہی", roman:"bas yunhi", english:"just carrying on"},
+      {urdu:"کچھ خاص نہیں", roman:"kuch khaas nahi", english:"nothing special"},
+      {urdu:"مصروف ہوں", roman:"masroof hoon", english:"I'm busy"},
+      {urdu:"تھک گیا ہوں", roman:"thak gaya hoon", english:"I'm tired (masc.)"},
+      {urdu:"تھک گئی ہوں", roman:"thak gayi hoon", english:"I'm tired (fem.)"},
+      {urdu:"مزہ نہیں آ رہا", roman:"maza nahi aa raha", english:"not enjoying it / no fun"}
+    ],
+    grammar:[
+      {heading:"Habitual present",body:"'Main uthta hoon' = I (habitually) wake up. Verb stem + ta/ti/te + hoon/ho/hain. Agrees with speaker's gender: 'uthta' (masc.) / 'uthti' (fem.)."},
+      {heading:"Time words with 'ko'",body:"'Shaam ko' = in the evening. 'Raat ko' = at night. 'Dopahar ko' = in the afternoon."},
+      {heading:"'Roz' = every day",body:"'Aap roz kya karte hain?' = What do you do every day? 'Roz' is an adverb, no postposition needed."},
+      {heading:"Sequence words",body:"'Pehle' (first), 'phir' (then), 'us ke baad' (after that), 'aakhir mein' (finally)."}
+    ],
+    exercises:[
+      {id:"u8-e1",type:"mcq",prompt:"A female speaker says 'I wake up at 6':",choices:[{u:"میں چھ بجے اٹھتا ہوں",r:"main chhe baje uthta hoon"},{u:"میں چھ بجے اٹھتی ہوں",r:"main chhe baje uthti hoon"},{u:"میں چھ بجے اٹھتے ہوں",r:"main chhe baje uthte hoon"}],answer:"میں چھ بجے اٹھتی ہوں",explanation:"Feminine speaker uses 'uthti'."},
+      {id:"u8-e2",type:"mcq",prompt:"'In the evening' — correct?",choices:[{u:"شام میں",r:"shaam mein"},{u:"شام کو",r:"shaam ko"},{u:"شام پر",r:"shaam par"}],answer:"شام کو",explanation:"Time expressions often take 'ko'."},
+      {id:"u8-e3",type:"typein",prompt:"Translate: 'I go to the office.' (masc.)",answer:"main daftar jata hoon",accept:["main daftar jata hoon","main daftar jaata hoon"],explanation:"'Main daftar jata hoon.'"},
+      {id:"u8-e4",type:"mcq",prompt:"'Breakfast' in Urdu?",choices:[{u:"ناشتہ",r:"nashta"},{u:"کھانا",r:"khana"},{u:"روٹی",r:"roti"}],answer:"ناشتہ",explanation:"'Nashta' = breakfast."},
+      {id:"u8-e5",type:"fillblank",prompt:"رات کو میں ___ ہوں۔ (raat ko main ___ hoon — At night I sleep)",answer:"سوتا",accept:["sota","سوتا"],explanation:"'Sota' = sleep (masc. habitual)."},
+      {id:"u8-e6",type:"wordorder",prompt:"Build: 'What do you do every day?'",tokens:[{u:"آپ",r:"aap"},{u:"روز",r:"roz"},{u:"کیا",r:"kya"},{u:"کرتے",r:"karte"},{u:"ہیں",r:"hain"}],answer:"آپ روز کیا کرتے ہیں",explanation:"'Aap roz kya karte hain?'"},
+      {id:"u8-e7",type:"mcq",prompt:"'Afternoon' in Urdu?",choices:[{u:"صبح",r:"subah"},{u:"دپہر",r:"dopahar"},{u:"شام",r:"shaam"}],answer:"دپہر",explanation:"'Dopahar' = afternoon."},
+      {id:"u8-e8",type:"mcq",prompt:"'How many hours a day do you work?' — correct?",choices:[{u:"آپ کے دن میں کتنے گھنٹے کام کرتے ہیں؟",r:"aap ke din mein kitne ghante kaam karte hain?"},{u:"آپ کیا گھنٹے کام کرتے ہیں؟",r:"aap kya ghante kaam karte hain?"},{u:"آپ کہاں گھنٹے کام کرتے ہیں؟",r:"aap kahan ghante kaam karte hain?"}],answer:"آپ کے دن میں کتنے گھنٹے کام کرتے ہیں؟",explanation:"'Aap ke din mein kitne ghante kaam karte hain?'"},
+      {id:"u8-e9",type:"typein",prompt:"Translate: 'I work 8 hours.' (masc.)",answer:"aath ghante kaam karta hoon",accept:["aath ghante kaam karta hoon","8 ghante kaam karta hoon"],explanation:"'Aath ghante kaam karta hoon.'"},
+      {id:"u8-e10",type:"mcq",prompt:"'Early' in Urdu?",choices:[{u:"جلدی",r:"jaldi"},{u:"دیر",r:"der"},{u:"آرام",r:"aaraam"}],answer:"جلدی",explanation:"'Jaldi' = early/quickly."},
+      {id:"u8-e11",type:"fillblank",prompt:"مجھے ___ ہے۔ (mujhe ___ hai — I am tired)",answer:"تھکن",accept:["thakan","تھکن"],explanation:"'Mujhe thakan hai' = I am tired."},
+      {id:"u8-e12",type:"mcq",prompt:"'Day off / holiday' in Urdu?",choices:[{u:"چھٹی",r:"chhutti"},{u:"صبح",r:"subah"},{u:"رات",r:"raat"}],answer:"چھٹی",explanation:"'Chhutti' = holiday / day off."}
+    ]
+  },
+  {
+    id:"09-health", title:"Unit 9 — Health & Body", subtitle:"Sehat, bimari, dard, full medical vocabulary",
+    dialogue:[
+      {urdu:"آپ کی طبیعت کیسی ہے؟", roman:"aap ki tabiyat kaisi hai?", english:"How is your health?"},
+      {urdu:"میرا سر درد ہے۔", roman:"mera sar dard hai.", english:"I have a headache."},
+      {urdu:"مجھے بخار ہے۔", roman:"mujhe bukhar hai.", english:"I have a fever."},
+      {urdu:"مجھے چکر آ رہے ہیں۔", roman:"mujhe chakkar aa rahe hain.", english:"I'm feeling dizzy."},
+      {urdu:"ڈاکٹر کے پاس جاؤ۔", roman:"doctor ke paas jao.", english:"Go to the doctor."},
+      {urdu:"دوا لو۔", roman:"dawa lo.", english:"Take the medicine."},
+      {urdu:"آپ کو کیا ہوا ہے؟", roman:"aap ko kya hua hai?", english:"What's wrong with you?"},
+      {urdu:"میرا بازو ٹوٹ گیا ہے۔", roman:"mera baazu toot gaya hai.", english:"My arm is broken."},
+      {urdu:"میں ٹھیک ہوں، شکر ہے۔", roman:"main theek hoon, shukar hai.", english:"I am fine, thanks be to God."},
+      {urdu:"آرام کرو۔", roman:"aaraam karo.", english:"Rest."}
+    ],
+    vocab:[
+      {urdu:"طبیعت", roman:"tabiyat", english:"health"},
+      {urdu:"بیماری", roman:"bimari", english:"illness"},
+      {urdu:"بیمار", roman:"bimar", english:"sick"},
+      {urdu:"درد", roman:"dard", english:"pain"},
+      {urdu:"سر", roman:"sar", english:"head"},
+      {urdu:"آنکھ", roman:"aankh", english:"eye"},
+      {urdu:"کان", roman:"kaan", english:"ear"},
+      {urdu:"ناک", roman:"naak", english:"nose"},
+      {urdu:"منہ", roman:"munh", english:"mouth"},
+      {urdu:"دان", roman:"daant", english:"teeth"},
+      {urdu:"زبان", roman:"zubaan", english:"tongue / language"},
+      {urdu:"گردن", roman:"gardan", english:"neck"},
+      {urdu:"کندھا", roman:"kandha", english:"shoulder"},
+      {urdu:"بازو", roman:"baazu", english:"arm"},
+      {urdu:"کہنی", roman:"kohni", english:"elbow"},
+      {urdu:"کلائی", roman:"kalai", english:"wrist"},
+      {urdu:"ہاتھ", roman:"haath", english:"hand"},
+      {urdu:"انگلی", roman:"ungli", english:"finger"},
+      {urdu:"پیٹ", roman:"pait", english:"stomach"},
+      {urdu:"کمر", roman:"kamar", english:"back / waist"},
+      {urdu:"ٹانگ", roman:"taang", english:"leg"},
+      {urdu:"گھٹنا", roman:"ghutna", english:"knee"},
+      {urdu:"پاؤں", roman:"paon", english:"foot"},
+      {urdu:"پٹھا", roman:"patta", english:"muscle"},
+      {urdu:"جلد", roman:"jild", english:"skin"},
+      {urdu:"خون", roman:"khoon", english:"blood"},
+      {urdu:"دل", roman:"dil", english:"heart"},
+      {urdu:"بخار", roman:"bukhar", english:"fever"},
+      {urdu:"کھانسی", roman:"khansi", english:"cough"},
+      {urdu:"زکام", roman:"zukaam", english:"cold (illness)"},
+      {urdu:"نزلہ", roman:"nazla", english:"flu / cold"},
+      {urdu:"چکر", roman:"chakkar", english:"dizziness"},
+      {urdu:"الٹی", roman:"ulti", english:"vomit"},
+      {urdu:"دست", roman:"dast", english:"diarrhoea"},
+      {urdu:"زخم", roman:"zakhm", english:"wound"},
+      {urdu:"ٹوٹنا", roman:"tootna", english:"to break"},
+      {urdu:"دوا", roman:"dawa", english:"medicine"},
+      {urdu:"گولی", roman:"goli", english:"pill / tablet"},
+      {urdu:"ڈاکٹر", roman:"doctor", english:"doctor"},
+      {urdu:"نرس", roman:"nurse", english:"nurse"},
+      {urdu:"ہسپتال", roman:"hospital", english:"hospital"},
+      {urdu:"کلینک", roman:"clinic", english:"clinic"},
+      {urdu:"آرام", roman:"aaraam", english:"rest"},
+      {urdu:"ٹیکہ", roman:"teeka", english:"injection / vaccine"}
+    ],
+    grammar:[
+      {heading:"'Mera sar dard hai'",body:"= I have a headache (lit. my head pain is). Body part + 'dard hai' is the pattern. 'Mera pait dard hai' = stomach ache."},
+      {heading:"'Mujhe bukhar hai'",body:"= I have a fever. 'Mujhe [X] hai' = I have [X] (for illnesses/feelings). 'Mujhe bukhar hai', 'mujhe sardi hai'."},
+      {heading:"'Ke paas' = to / at (person)",body:"'Doctor ke paas jao' = go to the doctor. 'Ke paas' = at/to a person's place. 'Mere paas' = at my place / I have."},
+      {heading:"'Kya hua?' = what happened?",body:"'Aap ko kya hua hai?' = What's wrong with you? 'Mujhe bukhar hua hai' = I've got a fever."}
+    ],
+    exercises:[
+      {id:"u9-e1",type:"mcq",prompt:"'I have a headache' — correct?",choices:[{u:"میں سر درد ہوں",r:"main sar dard hoon"},{u:"میرا سر درد ہے",r:"mera sar dard hai"},{u:"مجھے سر درد ہے",r:"mujhe sar dard hai"}],answer:"میرا سر درد ہے",explanation:"'Mera sar dard hai' — body part + dard hai."},
+      {id:"u9-e2",type:"mcq",prompt:"'I have a fever' — correct?",choices:[{u:"میں بخار ہوں",r:"main bukhar hoon"},{u:"مجھے بخار ہے",r:"mujhe bukhar hai"},{u:"میرا بخار ہے",r:"mera bukhar hai"}],answer:"مجھے بخار ہے",explanation:"'Mujhe bukhar hai' — mujhe + illness."},
+      {id:"u9-e3",type:"typein",prompt:"Translate: 'Go to the doctor.'",answer:"doctor ke paas jao",accept:["doctor ke paas jao","daktar ke paas jao"],explanation:"'Doctor ke paas jao.'"},
+      {id:"u9-e4",type:"mcq",prompt:"'Hand' in Urdu?",choices:[{u:"پاؤں",r:"paon"},{u:"ہاتھ",r:"haath"},{u:"سر",r:"sar"}],answer:"ہاتھ",explanation:"'Haath' = hand."},
+      {id:"u9-e5",type:"fillblank",prompt:"___ لو۔ (___ lo — Take the medicine)",answer:"دوا",accept:["dawa","دوا"],explanation:"'Dawa lo' = take the medicine."},
+      {id:"u9-e6",type:"wordorder",prompt:"Build: 'How is your health?'",tokens:[{u:"آپ",r:"aap"},{u:"کی",r:"ki"},{u:"طبیعت",r:"tabiyat"},{u:"کیسی",r:"kaisi"},{u:"ہے",r:"hai"}],answer:"آپ کی طبیعت کیسی ہے",explanation:"'Aap ki tabiyat kaisi hai?'"},
+      {id:"u9-e7",type:"mcq",prompt:"'Stomach' in Urdu?",choices:[{u:"سر",r:"sar"},{u:"پیٹ",r:"pait"},{u:"منہ",r:"munh"}],answer:"پیٹ",explanation:"'Pait' = stomach."},
+      {id:"u9-e8",type:"mcq",prompt:"'What's wrong with you?' — correct?",choices:[{u:"آپ کو کیا ہوا ہے؟",r:"aap ko kya hua hai?"},{u:"آپ کہاں ہیں؟",r:"aap kahan hain?"},{u:"آپ کیا کرتے ہیں؟",r:"aap kya karte hain?"}],answer:"آپ کو کیا ہوا ہے؟",explanation:"'Aap ko kya hua hai?' = what's wrong?"},
+      {id:"u9-e9",type:"typein",prompt:"Translate: 'My arm is broken.'",answer:"mera baazu toot gaya hai",accept:["mera baazu toot gaya hai","mera bazu tut gaya hai"],explanation:"'Mera baazu toot gaya hai.'"},
+      {id:"u9-e10",type:"mcq",prompt:"'Cough' in Urdu?",choices:[{u:"بخار",r:"bukhar"},{u:"کھانسی",r:"khansi"},{u:"زکام",r:"zukaam"}],answer:"کھانسی",explanation:"'Khansi' = cough."},
+      {id:"u9-e11",type:"fillblank",prompt:"آرام ___ ۔ (aaraam ___ — Rest)",answer:"کرو",accept:["karo","کرو"],explanation:"'Aaraam karo' = rest."},
+      {id:"u9-e12",type:"mcq",prompt:"'Heart' in Urdu?",choices:[{u:"دل",r:"dil"},{u:"خون",r:"khoon"},{u:"جلد",r:"jild"}],answer:"دل",explanation:"'Dil' = heart."}
+    ]
+  },
+  {
+    id:"10-verbs", title:"Unit 10 — Core Verbs & Sentence Building", subtitle:"Karna, jana, aana, dena, lena — the engine room",
+    dialogue:[
+      {urdu:"آپ کیا کر رہے ہیں؟", roman:"aap kya kar rahe hain?", english:"What are you doing?"},
+      {urdu:"میں یہ کام کر رہا ہوں۔", roman:"main yeh kaam kar raha hoon.", english:"I am doing this work."},
+      {urdu:"میں یہ کام کرتا ہوں۔", roman:"main yeh kaam karta hoon.", english:"I do this work (habitually)."},
+      {urdu:"وہ بازار جاتا ہے۔", roman:"woh bazaar jata hai.", english:"He goes to the market."},
+      {urdu:"ہم گھر آتے ہیں۔", roman:"hum ghar aate hain.", english:"We come home."},
+      {urdu:"مجھے یہ کتاب دو۔", roman:"mujhe yeh kitaab do.", english:"Give me this book."},
+      {urdu:"میں یہ لیتا ہوں۔", roman:"main yeh leta hoon.", english:"I take this."},
+      {urdu:"آپ اسے دیکھ رہے ہیں؟", roman:"aap ise dekh rahe hain?", english:"Are you looking at him/her?"},
+      {urdu:"ہاں، میں دیکھ رہا ہوں۔", roman:"haan, main dekh raha hoon.", english:"Yes, I am looking."},
+      {urdu:"مجھے سنو!", roman:"mujhe suno!", english:"Listen to me!"}
+    ],
+    vocab:[
+      {urdu:"کرنا", roman:"karna", english:"to do"},
+      {urdu:"کرتا ہوں", roman:"karta hoon", english:"I do (masc.)"},
+      {urdu:"کرتی ہوں", roman:"karti hoon", english:"I do (fem.)"},
+      {urdu:"کر رہا ہوں", roman:"kar raha hoon", english:"I am doing (masc.)"},
+      {urdu:"کر رہی ہوں", roman:"kar rahi hoon", english:"I am doing (fem.)"},
+      {urdu:"کیا", roman:"kiya", english:"did"},
+      {urdu:"کرے گا", roman:"karega", english:"will do (masc.)"},
+      {urdu:"کرے گی", roman:"karegi", english:"will do (fem.)"},
+      {urdu:"جانا", roman:"jana", english:"to go"},
+      {urdu:"جاتا ہوں", roman:"jata hoon", english:"I go (masc.)"},
+      {urdu:"جا رہا ہوں", roman:"ja raha hoon", english:"I am going (masc.)"},
+      {urdu:"گیا", roman:"gaya", english:"went (masc.)"},
+      {urdu:"گئی", roman:"gayi", english:"went (fem.)"},
+      {urdu:"جاؤ", roman:"jao", english:"go! (informal)"},
+      {urdu:"جائیے", roman:"jaiye", english:"go! (polite)"},
+      {urdu:"آنا", roman:"aana", english:"to come"},
+      {urdu:"آتا ہوں", roman:"aata hoon", english:"I come (masc.)"},
+      {urdu:"آیا", roman:"aaya", english:"came (masc.)"},
+      {urdu:"آئی", roman:"aayi", english:"came (fem.)"},
+      {urdu:"آؤ", roman:"aao", english:"come! (informal)"},
+      {urdu:"آئیے", roman:"aaiye", english:"come! (polite)"},
+      {urdu:"دینا", roman:"dena", english:"to give"},
+      {urdu:"دو", roman:"do", english:"give! (informal)"},
+      {urdu:"دیجیے", roman:"dijiye", english:"give! (polite)"},
+      {urdu:"دیا", roman:"diya", english:"gave (masc.)"},
+      {urdu:"لینا", roman:"lena", english:"to take"},
+      {urdu:"لو", roman:"lo", english:"take! (informal)"},
+      {urdu:"لیجیے", roman:"lijiye", english:"take! (polite)"},
+      {urdu:"لیا", roman:"liya", english:"took (masc.)"},
+      {urdu:"دیکھنا", roman:"dekhna", english:"to see / look"},
+      {urdu:"دیکھو", roman:"dekho", english:"look! (informal)"},
+      {urdu:"دیکھیے", roman:"dekhiye", english:"look! (polite)"},
+      {urdu:"دیکھا", roman:"dekha", english:"saw"},
+      {urdu:"سننا", roman:"sunna", english:"to hear / listen"},
+      {urdu:"سنو", roman:"suno", english:"listen! (informal)"},
+      {urdu:"سنئیے", roman:"suniye", english:"listen! (polite)"},
+      {urdu:"سنا", roman:"suna", english:"heard"},
+      {urdu:"بولنا", roman:"bolna", english:"to speak"},
+      {urdu:"بولو", roman:"bolo", english:"speak! (informal)"},
+      {urdu:"بولیے", roman:"boliye", english:"speak! (polite)"},
+      {urdu:"کھانا", roman:"khana", english:"to eat"},
+      {urdu:"کھاؤ", roman:"khao", english:"eat! (informal)"},
+      {urdu:"پینا", roman:"peena", english:"to drink"},
+      {urdu:"پیو", roman:"piyo", english:"drink! (informal)"},
+      {urdu:"لکھنا", roman:"likhna", english:"to write"},
+      {urdu:"لکھو", roman:"likho", english:"write! (informal)"},
+      {urdu:"پڑھنا", roman:"parhna", english:"to read / study"},
+      {urdu:"پڑھو", roman:"parho", english:"read! (informal)"},
+      {urdu:"سمجھنا", roman:"samajhna", english:"to understand"},
+      {urdu:"سمجھا", roman:"samjha", english:"understood (masc.)"},
+      {urdu:"معلوم", roman:"maloom", english:"known"},
+      {urdu:"پتہ", roman:"pata", english:"address / knowledge"},
+      {urdu:"پتہ ہے؟", roman:"pata hai?", english:"do you know?"}
+    ],
+    grammar:[
+      {heading:"Verb endings",body:"Infinitive ends in -na (karna, jana). Present habitual: stem + ta/ti/te + hoon/ho/hain. 'Main karta hoon' (masc.) / 'main karti hoon' (fem.)."},
+      {heading:"Subject-Object-Verb order",body:"Urdu is SOV: 'Main yeh kaam karta hoon' (I this work do). English SVO → Urdu SOV."},
+      {heading:"Imperative (commands)",body:"'Do' = give (informal). 'Dijiye' = give (polite). 'Jao' = go (informal). 'Jaiye' = go (polite). Always use polite forms with elders."},
+      {heading:"Past tense basics",body:"'Main gaya' (I went, masc.), 'main gayi' (I went, fem.). Past agrees with the subject's gender for intransitive verbs."},
+      {heading:"'Pata hai?' = do you know?",body:"'Aap ko pata hai?' = Do you know? Reply: 'Haan, mujhe pata hai' / 'Nahi, mujhe nahi pata'."}
+    ],
+    exercises:[
+      {id:"u10-e1",type:"mcq",prompt:"'I do this work' — correct word order?",choices:[{u:"میں کرتا ہوں یہ کام",r:"main karta hoon yeh kaam"},{u:"میں یہ کام کرتا ہوں",r:"main yeh kaam karta hoon"},{u:"یہ کام میں کرتا ہوں",r:"yeh kaam main karta hoon"}],answer:"میں یہ کام کرتا ہوں",explanation:"SOV: Subject + Object + Verb."},
+      {id:"u10-e2",type:"mcq",prompt:"Polite form of 'give'?",choices:[{u:"دو",r:"do"},{u:"دیجیے",r:"dijiye"},{u:"دیا",r:"diya"}],answer:"دیجیے",explanation:"'Dijiye' = give (polite). 'Do' = informal."},
+      {id:"u10-e3",type:"typein",prompt:"Translate: 'What are you doing?' (polite)",answer:"aap kya kar rahe hain",accept:["aap kya kar rahe hain","aap kya kar rahe hey"],explanation:"'Aap kya kar rahe hain?' — present continuous."},
+      {id:"u10-e4",type:"mcq",prompt:"'To speak' in Urdu?",choices:[{u:"بولنا",r:"bolna"},{u:"سننا",r:"sunna"},{u:"دیکھنا",r:"dekhna"}],answer:"بولنا",explanation:"'Bolna' = to speak."},
+      {id:"u10-e5",type:"fillblank",prompt:"وہ بازار ___ ہے۔ (woh bazaar ___ hai — He goes to the market)",answer:"جاتا",accept:["jata","جاتا"],explanation:"'Jata' = goes (masc.)."},
+      {id:"u10-e6",type:"wordorder",prompt:"Build: 'We come home.'",tokens:[{u:"ہم",r:"hum"},{u:"گھر",r:"ghar"},{u:"آتے",r:"aate"},{u:"ہیں",r:"hain"}],answer:"ہم گھر آتے ہیں",explanation:"'Hum ghar aate hain.'"},
+      {id:"u10-e7",type:"mcq",prompt:"'I take this' — correct?",choices:[{u:"میں یہ لیتا ہوں",r:"main yeh leta hoon"},{u:"میں یہ دیتا ہوں",r:"main yeh deta hoon"},{u:"میں یہ جاتا ہوں",r:"main yeh jata hoon"}],answer:"میں یہ لیتا ہوں",explanation:"'Lena' = to take. 'Dena' = to give."},
+      {id:"u10-e8",type:"mcq",prompt:"'Do you know?' (polite) — correct?",choices:[{u:"آپ کو پتہ ہے؟",r:"aap ko pata hai?"},{u:"آپ کہاں ہیں؟",r:"aap kahan hain?"},{u:"آپ کیا ہیں؟",r:"aap kya hain?"}],answer:"آپ کو پتہ ہے؟",explanation:"'Aap ko pata hai?' = do you know?"},
+      {id:"u10-e9",type:"typein",prompt:"Translate: 'I am doing this work.' (masc.)",answer:"main yeh kaam kar raha hoon",accept:["main yeh kaam kar raha hoon","main ye kaam kar raha hoon"],explanation:"'Main yeh kaam kar raha hoon.'"},
+      {id:"u10-e10",type:"mcq",prompt:"'Listen to me!' (informal) — correct?",choices:[{u:"مجھے سنو",r:"mujhe suno"},{u:"مجھے دیکھو",r:"mujhe dekho"},{u:"مجھے دو",r:"mujhe do"}],answer:"مجھے سنو",explanation:"'Mujhe suno!' = listen to me."},
+      {id:"u10-e11",type:"fillblank",prompt:"وہ کل ___ ۔ (woh kal ___ — He went yesterday)",answer:"گیا",accept:["gaya","گیا"],explanation:"'Woh kal gaya' = he went yesterday."},
+      {id:"u10-e12",type:"mcq",prompt:"'I don't know' — correct?",choices:[{u:"مجھے نہیں پتہ",r:"mujhe nahi pata"},{u:"میں نہیں پتہ",r:"main nahi pata"},{u:"میرا نہیں پتہ",r:"mera nahi pata"}],answer:"مجھے نہیں پتہ",explanation:"'Mujhe nahi pata' = I don't know."}
+    ]
+  }
+];
+
+const UNCLE = {
+  title:"Uncle Mode — Bulletproof Conversations",
+  subtitle:"Register, respect, small talk, traps, kinship, duas, and responses you'll get back",
+  sections:[
+    {heading:"Greetings & leave-takings",items:[
+      {urdu:"السلام علیکم",roman:"assalaamu alaikum",english:"Greeting"},
+      {urdu:"وعلیکم السلام",roman:"wa alaikum assalaam",english:"Reply"},
+      {urdu:"آپ کیسے ہیں؟",roman:"aap kaise hain?",english:"How are you?"},
+      {urdu:"الحمدللہ، میں ٹھیک ہوں",roman:"alhamdulillah, main theek hoon",english:"Praise be to God, I'm fine"},
+      {urdu:"آپ سنائیے؟",roman:"aap sunaiye?",english:"And you?"},
+      {urdu:"خدا حافظ",roman:"khuda hafiz",english:"Goodbye"},
+      {urdu:"اللہ حافظ",roman:"Allah hafiz",english:"Goodbye (more religious)"},
+      {urdu:"دعا میں یاد رکھیے",roman:"dua mein yaad rakhiye",english:"Remember me in your prayers"},
+      {urdu:"آپ سے مل کر بہت خوشی ہوئی",roman:"aap se mil kar bohat khushi hui",english:"Very nice to meet you"},
+      {urdu:"پھر ملیں گے",roman:"phir milenge",english:"We'll meet again"}
+    ]},
+    {heading:"Small talk — health, family, work",items:[
+      {urdu:"آپ کی طبیعت کیسی ہے؟",roman:"aap ki tabiyat kaisi hai?",english:"How is your health?"},
+      {urdu:"سب خیریت ہے؟",roman:"sab khairiyat hai?",english:"Is everyone well?"},
+      {urdu:"گھر میں سب کیسے ہیں؟",roman:"ghar mein sab kaise hain?",english:"How is everyone at home?"},
+      {urdu:"بچے کیسے ہیں؟",roman:"bachche kaise hain?",english:"How are the kids?"},
+      {urdu:"کام کیسا چل رہا ہے؟",roman:"kaam kaisa chal raha hai?",english:"How's work going?"},
+      {urdu:"پڑھائی کیسی چل رہی ہے؟",roman:"parhai kaisi chal rahi hai?",english:"How's your studying going?"},
+      {urdu:"کھانے میں کیا بنا ہے؟",roman:"khane mein kya bana hai?",english:"What's been cooked?"},
+      {urdu:"کب آئے؟",roman:"kab aaye?",english:"When did you come?"},
+      {urdu:"چائے پیو گے؟",roman:"chai piyo ge?",english:"Will you have tea?"}
+    ]},
+    {heading:"Responses you'll get back — understand these!",items:[
+      {urdu:"میں ٹھیک ہوں، شکر ہے",roman:"main theek hoon, shukar hai",english:"I'm fine, thanks"},
+      {urdu:"الحمدللہ، سب ٹھیک ہے",roman:"alhamdulillah, sab theek hai",english:"Praise be to God, everything is fine"},
+      {urdu:"سب خیریت ہے",roman:"sab khairiyat hai",english:"Everyone is well"},
+      {urdu:"چل رہا ہے",roman:"chal raha hai",english:"It's going (okay)"},
+      {urdu:"ٹھیک ٹھاک ہے",roman:"theek thaak hai",english:"It's alright"},
+      {urdu:"کچھ خاص نہیں",roman:"kuch khaas nahi",english:"Nothing special"},
+      {urdu:"آپ کا بہت شکریہ",roman:"aap ka bohat shukriya",english:"Thank you very much"},
+      {urdu:"اللہ آپ کو خوش رکھے",roman:"Allah aap ko khush rakhe",english:"May God keep you happy"},
+      {urdu:"آپ کا بھلا ہو",roman:"aap ka bhala ho",english:"May you be blessed"},
+      {urdu:"ماشاءاللہ",roman:"mashaAllah",english:"What God has willed"},
+      {urdu:"ان شاء اللہ",roman:"inshaAllah",english:"If God wills"},
+      {urdu:"بہت اچھا",roman:"bohat achha",english:"Very good"}
+    ]},
+    {heading:"When things aren't great — reality phrases",items:[
+      {urdu:"ٹھیک ہے، اللہ کا شکر ہے",roman:"theek hai, Allah ka shukar hai",english:"It's okay, thank God anyway (accepting, not great but grateful)"},
+      {urdu:"چل رہا ہے بس",roman:"chal raha hai bas",english:"Just getting by / it's going, that's all"},
+      {urdu:"کچھ خاص نہیں، معمول ہے",roman:"kuch khaas nahi, mamool hai",english:"Nothing special, same as usual"},
+      {urdu:"ایسا ہی ہے",roman:"aisa hi hai",english:"That's just how it is / it is what it is"},
+      {urdu:"اب کیا کریں",roman:"ab kya karein",english:"What can we do (shrug) / what to do now"},
+      {urdu:"کہنے کو ٹھیک ہے",roman:"kehne ko theek hai",english:"On paper it's fine / it's okay, they say"},
+      {urdu:"اتنا بھی اچھا نہیں ہے",roman:"itna bhi achha nahi hai",english:"It's not that great either"},
+      {urdu:"تھوڑا مشکل ہے",roman:"thoda mushkil hai",english:"It's a bit difficult"},
+      {urdu:"میرا تو کچھ نہیں ہو رہا",roman:"mera to kuch nahi ho raha",english:"Nothing's happening for me (things aren't working out)"},
+      {urdu:"بس یونہی چل رہا ہے",roman:"bas yunhi chal raha hai",english:"Just carrying on like this"},
+      {urdu:"تکلیف ہے، کیا کریں",roman:"takleef hai, kya karein",english:"It's hard, what can we do"},
+      {urdu:"حالات اچھے نہیں ہیں",roman:"halaat achhe nahi hain",english:"Things aren't good / the situation is bad"},
+      {urdu:"ہاں یار، ایسا ہی ہے",roman:"haan yaar, aisa hi hai",english:"Yeah man, that's how it is (very casual)"},
+      {urdu:"زندگی میں کبھی کبھی ایسا ہی ہوتا ہے",roman:"zindagi mein kabhi kabhi aisa hi hota hai",english:"In life sometimes it's just like that"},
+      {urdu:"بس اللہ پر بھروسہ ہے",roman:"bas Allah par bharosa hai",english:"Just trust in God (that's all)"},
+      {urdu:"سوچا تھا کچھ اور ہو گا",roman:"socha tha kuch aur ho ga",english:"Thought it would be something else (things didn't go as hoped)"},
+      {urdu:"کوئی بات نہیں",roman:"koi baat nahi",english:"No matter / it's okay (dismissing a problem)"},
+      {urdu:"چھوڑو یار",roman:"chhodo yaar",english:"Forget it, man"},
+      {urdu:"جانے دو",roman:"jaane do",english:"Let it go / leave it"},
+      {urdu:"ایسا ہی ہونا تھا",roman:"aisa hi hona tha",english:"It was bound to happen / it was meant to be this way"},
+      {urdu:"کبھی کبھی ایسا ہوتا ہے",roman:"kabhi kabhi aisa hota hai",english:"Sometimes it happens (consoling)"},
+      {urdu:"بہت افسوس کی بات ہے",roman:"bohat afsos ki baat hai",english:"It's very regrettable"},
+      {urdu:"میرے خیال میں ٹھیک نہیں ہے",roman:"mere khayal mein theek nahi hai",english:"In my opinion it's not right"},
+      {urdu:"بس قسمت کی بات ہے",roman:"bas qismat ki baat hai",english:"It's just a matter of fate"},
+      {urdu:"یہ تو بہت برا ہے",roman:"yeh to bohat bura hai",english:"That's really bad"},
+      {urdu:"معاف کیجیے، غلطی ہو گئی",roman:"maaf kijiye, ghalti ho gayi",english:"Sorry, a mistake happened (accepting fault)"}
+    ]},
+    {heading:"The traps — sounds right, isn't",items:[
+      {urdu:"❌ آپ کیسے ہے؟",roman:"aap kaise hai?",english:"WRONG — aap always takes hain: آپ کیسے ہیں؟"},
+      {urdu:"❌ میں 25 سال ہوں",roman:"main 25 saal hoon",english:"WRONG — say: میری عمر پچیس سال ہے"},
+      {urdu:"❌ میں ٹھیک ہے",roman:"main theek hai",english:"WRONG — should be میں ٹھیک ہوں"},
+      {urdu:"❌ میں بھوک ہوں",roman:"main bhook hoon",english:"WRONG — say: مجھے بھوک لگی ہے"},
+      {urdu:"❌ کیا حال ہے؟ (to elder)",roman:"kya haal hai?",english:"Casual — for uncles use: آپ کیسے ہیں؟"},
+      {urdu:"❌ تم کیسے ہو؟ (to uncle)",roman:"tum kaise ho?",english:"Too informal — use آپ کیسے ہیں؟"}
+    ]},
+    {heading:"Respectful forms",items:[
+      {urdu:"جی",roman:"ji",english:"Yes / polite suffix"},
+      {urdu:"جی ہاں",roman:"ji haan",english:"Yes (polite)"},
+      {urdu:"جی نہیں",roman:"ji nahi",english:"No (polite)"},
+      {urdu:"آپ فرمائیے",roman:"aap farmaiye",english:"Please tell me / go ahead"},
+      {urdu:"تشریف رکھیے",roman:"tashreef rakhiye",english:"Please sit / please come"},
+      {urdu:"بہت شکریہ",roman:"bohat shukriya",english:"Many thanks"},
+      {urdu:"آپ کا بہت بڑا احسان ہے",roman:"aap ka bohat bara ehsan hai",english:"You are very kind"},
+      {urdu:"حاضر ہے",roman:"haazir hai",english:"Present / at your service"},
+      {urdu:"سر آنکھوں پر",roman:"sar aankhon par",english:"On my head and eyes (happy to oblige)"},
+      {urdu:"حکم کیجیے",roman:"hukm kijiye",english:"Please command (serve me)"}
+    ]},
+    {heading:"Kinship — who's who",items:[
+      {urdu:"چچا",roman:"chacha",english:"Father's brother (uncle)"},
+      {urdu:"ماموں",roman:"mamoon",english:"Mother's brother (uncle)"},
+      {urdu:"تایا",roman:"taya",english:"Father's elder brother"},
+      {urdu:"پھوپھی",roman:"phuphi",english:"Father's sister (aunt)"},
+      {urdu:"خالہ",roman:"khala",english:"Mother's sister (aunt)"},
+      {urdu:"چچی / تائی",roman:"chachi / taai",english:"Father's brother's wife"},
+      {urdu:"ممانی",roman:"mamani",english:"Mother's brother's wife"},
+      {urdu:"دادا / نانا",roman:"dada / nana",english:"Paternal / maternal grandfather"},
+      {urdu:"دادی / نانی",roman:"dadi / nani",english:"Paternal / maternal grandmother"},
+      {urdu:"بیٹا / بیٹی",roman:"beta / beti",english:"Son / daughter"},
+      {urdu:"بھتیجا / بھتیجی",roman:"bhatija / bhatiji",english:"Brother's son / daughter"},
+      {urdu:"بھانجا / بھانجی",roman:"bhanja / bhanji",english:"Sister's son / daughter"},
+      {urdu:"سسر / ساس",roman:"sasur / saas",english:"Father-in-law / mother-in-law"},
+      {urdu:"داماد / بہو",roman:"damad / bahu",english:"Son-in-law / daughter-in-law"}
+    ]},
+    {heading:"Blessing exchanges (duas you'll hear)",items:[
+      {urdu:"اللہ آپ کو خوش رکھے",roman:"Allah aap ko khush rakhe",english:"May God keep you happy"},
+      {urdu:"آپ کا بھلا ہو",roman:"aap ka bhala ho",english:"May you be blessed"},
+      {urdu:"ماشاءاللہ",roman:"mashaAllah",english:"What God has willed"},
+      {urdu:"ان شاء اللہ",roman:"inshaAllah",english:"If God wills"},
+      {urdu:"جزاک اللہ",roman:"jazakAllah",english:"May Allah reward you"},
+      {urdu:"اللہ آپ کو سلامت رکھے",roman:"Allah aap ko salamat rakhe",english:"May Allah keep you safe"},
+      {urdu:"آپ کے والدین کو سلامت رکھے",roman:"aap ke walidein ko salamat rakhe",english:"May Allah keep your parents safe"}
+    ]},
+    {heading:"Asking about family & occasions",items:[
+      {urdu:"آپ کے والد صاحب کیسے ہیں؟",roman:"aap ke walid sahib kaise hain?",english:"How is your respected father?"},
+      {urdu:"آپ کی والدہ صاحبہ کیسی ہیں؟",roman:"aap ki walida sahiba kaisi hain?",english:"How is your respected mother?"},
+      {urdu:"بھابھی کیسی ہیں؟",roman:"bhabhi kaisi hain?",english:"How is your sister-in-law?"},
+      {urdu:"بچوں کی پڑھائی کیسی ہے؟",roman:"bachchon ki parhai kaisi hai?",english:"How are the children's studies?"},
+      {urdu:"شادی کب ہے؟",roman:"shaadi kab hai?",english:"When is the wedding?"},
+      {urdu:"عید مبارک",roman:"Eid Mubarak",english:"Happy Eid"},
+      {urdu:"رَمَضان مبارک",roman:"Ramadan Mubarak",english:"Blessed Ramadan"}
+    ]}
+  ]
+};
+
+const KEY = "urdu-progress-v1";
+const INTERVALS = [0,10,1440,4320,10080,20160];
+function defaultProgress(){ return {completedUnits:[],srs:{},streak:{count:0,lastDate:null}}; }
+function loadProgress(){ try{ const r=localStorage.getItem(KEY); return r?{...defaultProgress(),...JSON.parse(r)}:defaultProgress(); }catch{ return defaultProgress(); } }
+function saveProgress(p){ try{ localStorage.setItem(KEY,JSON.stringify(p)); }catch{} }
+function schedule(box,correct){ const n=correct?Math.min(box+1,INTERVALS.length-1):0; return {box:n,due:Date.now()+INTERVALS[n]*60000}; }
+function bumpStreak(p){ const t=new Date().toISOString().slice(0,10); if(p.streak.lastDate===t)return p; const y=new Date(Date.now()-86400000).toISOString().slice(0,10); const c=p.streak.lastDate===y?p.streak.count+1:1; return {...p,streak:{count:c,lastDate:t}}; }
+function normalize(s){ return String(s).trim().toLowerCase().replace(/aa/g,"a").replace(/ee/g,"i").replace(/oo/g,"u").replace(/\s+/g," ").replace(/[\u064B-\u0652]/g,"").replace(/[؟?!.,۔]/g,""); }
+function isCorrect(input,answer,accept){ const n=normalize(input); if(n===normalize(answer))return true; return (accept||[]).some(a=>normalize(a)===n); }
+
+let state = {view:"home",unitId:null,tab:"learn",exIndex:0,unitCorrect:0,picked:null,input:"",submitted:null,wordPicked:[],reviewQueue:[],reviewIdx:0,reviewDone:0};
+
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function findUnit(id){ return UNITS.find(u=>u.id===id); }
+function allExercises(){ return UNITS.flatMap(u=>u.exercises); }
+function resetEx(){ state.picked=null; state.input=""; state.submitted=null; state.wordPicked=[]; }
+function choiceUrdu(c){ return typeof c === "object" ? c.u : c; }
+function choiceRoman(c){ return typeof c === "object" ? c.r : ""; }
+
+function render(){
+  if(state.view==="home")renderHome();
+  else if(state.view==="alphabet")renderAlphabet();
+  else if(state.view==="unit")renderUnit();
+  else if(state.view==="review")renderReview();
+  else if(state.view==="uncle")renderUncle();
+}
+function showView(v){ state.view=v; if(v!=="unit")state.unitId=null; resetEx(); render(); window.scrollTo(0,0); }
+function openUnit(id){ state.unitId=id; state.tab="learn"; state.exIndex=0; state.unitCorrect=0; resetEx(); state.view="unit"; render(); window.scrollTo(0,0); }
+function setTab(t){ state.tab=t; resetEx(); render(); window.scrollTo(0,0); }
+
+function wireCardHover(){
+  document.querySelectorAll(".unit-link").forEach(el=>{
+    el.addEventListener("mousemove",e=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+      el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+    });
+  });
+}
+
+function renderHome(){
+  const p=loadProgress();
+  const due=Object.values(p.srs).filter(x=>x.due<=Date.now()).length;
+  const totalWords = UNITS.reduce((a,u)=>a+u.vocab.length,0) + UNCLE.sections.reduce((a,s)=>a+s.items.length,0);
+  let h=`<h1>Welcome back</h1><p class="sub">Bayna Yadayk-style Urdu for heritage learners. ${totalWords}+ words & phrases. Click any 🔊 to hear it. Every Urdu is shown with its romanization underneath.</p>
+  <div class="grid3">
+    <div class="stat"><div class="label">Streak</div><div class="val">${p.streak.count} day${p.streak.count===1?"":"s"}</div></div>
+    <div class="stat"><div class="label">Units done</div><div class="val">${p.completedUnits.length} / ${UNITS.length}</div></div>
+    <div class="stat"><div class="label">Due for review</div><div class="val">${due}</div></div>
+  </div>`;
+  if(due>0)h+=`<div class="unit-link" style="background:linear-gradient(145deg,#78350f,#451a03);border-color:var(--gold);" onclick="startReview()"><div class="title" style="color:var(--gold);">You have ${due} item${due===1?"":"s"} due for review →</div><div class="desc" style="color:#fcd34d;">Clear them before new lessons.</div></div>`;
+  h+=`<h2>Start here — the script</h2>
+  <div class="unit-link" onclick="showView('alphabet')" style="background:linear-gradient(145deg,#0c4a6e,#082f49);border-color:var(--sky);">
+    <div class="title" style="color:var(--sky);">📖 Urdu Alphabet — 38 letters</div>
+    <div class="desc" style="color:#7dd3fc;">Every letter with name, sound, example word, transliteration. Connectors vs non-connectors.</div>
+  </div>
+  <h2>Units</h2>`;
+  UNITS.forEach((u,i)=>{
+    const done=p.completedUnits.includes(u.id);
+    const n=String(i+1).padStart(2,"0");
+    h+=`<div class="unit-link" onclick="openUnit('${u.id}')"><div class="row"><div><div class="title"><span class="num">${n}</span>${esc(u.title)}<span class="vocab-count">${u.vocab.length} words</span></div><div class="desc" style="margin-left:38px;">${esc(u.subtitle)}</div></div>${done?'<span class="badge">Done</span>':""}</div></div>`;
+  });
+  h+=`<div class="unit-link" onclick="showView('uncle')" style="background:linear-gradient(145deg,#2e1065,#1e1b4b);border-color:var(--violet);"><div class="title" style="color:var(--violet);">🎩 Uncle Mode — Bulletproof Conversations</div><div class="desc" style="color:#c4b5fd;">Greetings, small talk, traps, respectful forms, kinship, duas, responses</div></div>`;
+  document.getElementById("app").innerHTML=h;
+  wireCardHover();
+}
+
+function renderAlphabet(){
+  let h=`<h1>The Urdu Alphabet</h1><p class="sub">38 letters. Click any 🔊 to hear the letter or example. Two kinds of letters: connectors (join to the next letter) and non-connectors (don't).</p>
+  <div class="legend">
+    <span><span class="dot conn"></span> Connector — joins to the next letter</span>
+    <span><span class="dot nonconn"></span> Non-connector — never joins to the next letter</span>
+  </div>
+  <div class="alpha-grid">`;
+  ALPHABET.forEach(a=>{
+    const cls = a.connector ? "" : " nonconnector";
+    h+=`<div class="alpha-card${cls}">
+      <button class="speak" onclick="speak('${esc(a.urdu).replace(/'/g,"\\'")}','${esc(a.name).replace(/'/g,"\\'")}',this)" title="Play">🔊</button>
+      <div class="letter">${esc(a.urdu)}</div>
+      <div class="name">${esc(a.name)}</div>
+      <div class="sound">${esc(a.sound)}</div>
+      <div class="example">${esc(a.exUrdu)}</div>
+      <div class="example-roman">${esc(a.exRoman)}</div>
+      <div class="example-en">${esc(a.exEn)}</div>
+    </div>`;
+  });
+  h+=`</div>
+  <h2>How letters change shape</h2>
+  <div class="grammar"><div class="h">Connectors vs non-connectors — the single most important script rule</div><div class="b">Urdu is written right-to-left. Most letters join up with the letter after them (to the left). But 10 letters — <strong>ا د ڈ ذ ر ڑ ز ژ و ے ء</strong> — never join to the next letter. So <strong>بابا</strong> (baba) joins as one flowing piece, but <strong>دار</strong> (daar) breaks after the د and after the ا — each disconnected.</div></div>
+  <div class="grammar"><div class="h">Initial, medial, final shapes</div><div class="b">Connecting letters have up to 4 shapes depending on where they sit in the word: alone (ب), at the start joining left (با), in the middle joining both sides (باب), at the end joining right (اب). Read the example words right to left.</div></div>
+  <div class="grammar"><div class="h">Reading practice — try these words</div><div class="b">آپ (aap = you) · پانی (paani = water) · گھر (ghar = house) · کتاب (kitaab = book) · روٹی (roti = bread) · نام (naam = name) · سال (saal = year).</div></div>`;
+  document.getElementById("app").innerHTML=h;
+}
+
+function renderUnit(){
+  const u=findUnit(state.unitId);
+  if(!u)return showView("home");
+  let h=`<h1>${esc(u.title)}</h1><p class="sub">${esc(u.subtitle)}</p>
+  <div class="tabs">
+    <button class="tab ${state.tab==="learn"?"active":""}" onclick="setTab('learn')">Learn</button>
+    <button class="tab ${state.tab==="practice"?"active":""}" onclick="setTab('practice')">Practice</button>
+  </div>`;
+  if(state.tab==="learn"){
+    h+=`<h2>Dialogue</h2>`;
+    u.dialogue.forEach(l=>{ h+=`<div class="dialog-line"><button class="speak" onclick="speak('${esc(l.urdu).replace(/'/g,"\\'")}','${esc(l.roman).replace(/'/g,"\\'")}',this)" title="Play">🔊</button><div class="u">${esc(l.urdu)}</div><div class="r">${esc(l.roman)}</div><div class="e">${esc(l.english)}</div></div>`; });
+    h+=`<h2>Vocabulary <span class="vocab-count">${u.vocab.length} items</span></h2><div class="section-card">`;
+    u.vocab.forEach(v=>{ h+=`<div class="vocab-row"><button class="speak" onclick="speak('${esc(v.urdu).replace(/'/g,"\\'")}','${esc(v.roman).replace(/'/g,"\\'")}',this)" title="Play">🔊</button><span class="u">${esc(v.urdu)}</span><span class="r">${esc(v.roman)}</span><span class="e">${esc(v.english)}</span></div>`; });
+    h+=`</div><h2>Grammar</h2>`;
+    u.grammar.forEach(g=>{ h+=`<div class="grammar"><div class="h">${esc(g.heading)}</div><div class="b">${esc(g.body)}</div></div>`; });
+    h+=`<button class="btn" onclick="setTab('practice')">Start practice →</button>`;
+  } else {
+    const ex=u.exercises[state.exIndex];
+    const total=u.exercises.length;
+    const pct=Math.round((state.exIndex/total)*100);
+    h+=`<div class="row"><span class="meta">Question ${state.exIndex+1} of ${total}</span><span class="meta">${state.unitCorrect} correct</span></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <div id="exbox">${renderExerciseHTML(ex)}</div>
+    <div class="row" style="margin-top:18px;"><span></span><button class="btn" onclick="nextExercise()" style="${state.submitted===null?"display:none":""}">${state.exIndex+1<total?"Next →":"Finish unit"}</button></div>`;
+  }
+  document.getElementById("app").innerHTML=h;
+}
+
+function renderChoice(c){
+  const u=choiceUrdu(c), r=choiceRoman(c);
+  let inner=`<div class="cu">${esc(u)}</div>`;
+  if(r) inner+=`<div class="cr">${esc(r)}</div>`;
+  return inner;
+}
+
+function renderExerciseHTML(ex){
+  let h=`<div style="font-weight:600;margin-bottom:14px;font-size:16px;">${esc(ex.prompt)}</div>`;
+  if(ex.type==="mcq"){
+    ex.choices.forEach((c,i)=>{
+      let cls="choice";
+      if(state.submitted!==null){
+        if(normalize(choiceUrdu(c))===normalize(ex.answer))cls+=" correct";
+        else if(normalize(choiceUrdu(c))===normalize(state.picked||""))cls+=" wrong";
+        else cls+=" faded";
+      }
+      h+=`<button class="${cls}" ${state.submitted!==null?"disabled":""} onclick="pickMCQ(${i})">${renderChoice(c)}</button>`;
+    });
+  } else if(ex.type==="typein"||ex.type==="fillblank"){
+    const cls="input"+(ex.type==="fillblank"?" urdu":"");
+    h+=`<input class="${cls}" id="txt" value="${esc(state.input)}" ${state.submitted!==null?"disabled":""} oninput="state.input=this.value" onkeydown="if(event.key==='Enter')checkText()" placeholder="Type here...">
+    <div style="margin-top:14px;">${state.submitted===null?`<button class="btn" onclick="checkText()">Check</button>`:""}</div>`;
+  } else if(ex.type==="wordorder"){
+    const remaining=ex.tokens.filter(t=>!state.wordPicked.includes(t.u));
+    h+=`<div class="answer-box">${state.wordPicked.length?state.wordPicked.map((t,i)=>`<button class="token picked" ${state.submitted!==null?"disabled":""} onclick="removeToken(${i})"><span class="tu">${esc(t.u)}</span><span class="tr">${esc(t.r)}</span></button>`).join(""):'<span style="color:#64748b;font-size:14px;">Tap words below</span>'}</div>
+    <div class="tokens">${remaining.map(t=>`<button class="token" ${state.submitted!==null?"disabled":""} onclick="addToken('${esc(t.u).replace(/'/g,"\\'")}')"><span class="tu">${esc(t.u)}</span><span class="tr">${esc(t.r)}</span></button>`).join("")}</div>
+    <div style="margin-top:14px;">${state.submitted===null?`<button class="btn" ${state.wordPicked.length===0?"disabled":""} onclick="checkWord()">Check</button>`:""}</div>`;
+  }
+  if(state.submitted!==null){
+    const ok=state.submitted;
+    h+=`<div class="feedback ${ok?"ok":"no"}"><div class="head">${ok?"✓ Correct":"✗ Not quite"}</div>
+      ${!ok?`<div style="margin-bottom:6px;">Answer: <span style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;">${esc(ex.answer)}</span></div>`:""}
+      ${ex.explanation?`<div style="color:#cbd5e1;line-height:1.6;">${esc(ex.explanation)}</div>`:""}
+    </div>`;
+  }
+  return h;
+}
+
+function pickMCQ(i){ const ex=findUnit(state.unitId).exercises[state.exIndex]; const c=ex.choices[i]; const u=choiceUrdu(c); state.picked=u; state.submitted=normalize(u)===normalize(ex.answer); applyResult(state.submitted); renderUnit(); }
+function checkText(){ const ex=findUnit(state.unitId).exercises[state.exIndex]; state.submitted=isCorrect(state.input,ex.answer,ex.accept); applyResult(state.submitted); renderUnit(); }
+function addToken(t){ if(state.submitted!==null)return; state.wordPicked.push(t); renderUnit(); }
+function removeToken(i){ if(state.submitted!==null)return; state.wordPicked.splice(i,1); renderUnit(); }
+function checkWord(){
+  const ex=findUnit(state.unitId).exercises[state.exIndex];
+  const answer = state.wordPicked.map(t=>t.u).join(" ");
+  state.submitted = normalize(answer)===normalize(ex.answer);
+  applyResult(state.submitted); renderUnit();
+}
+function applyResult(correct){
+  const ex=findUnit(state.unitId).exercises[state.exIndex];
+  if(correct)state.unitCorrect++;
+  const p=loadProgress();
+  const prev=p.srs[ex.id]||{box:0,due:0};
+  const next=schedule(prev.box,correct);
+  p.srs[ex.id]={...next,lastResult:correct?"correct":"wrong"};
+  saveProgress(p);
+}
+function nextExercise(){
+  const u=findUnit(state.unitId);
+  if(state.exIndex+1<u.exercises.length){ state.exIndex++; resetEx(); renderUnit(); }
+  else { const p=loadProgress(); if(!p.completedUnits.includes(u.id))p.completedUnits.push(u.id); saveProgress(bumpStreak(p)); state.view="home"; renderHome(); window.scrollTo(0,0); }
+}
+
+function startReview(){
+  const p=loadProgress();
+  const dueIds=Object.entries(p.srs).filter(([,v])=>v.due<=Date.now()).map(([id])=>id);
+  state.reviewQueue=allExercises().filter(e=>dueIds.includes(e.id));
+  state.reviewIdx=0; state.reviewDone=0; resetEx(); state.view="review"; renderReview(); window.scrollTo(0,0);
+}
+function renderReview(){
+  if(state.reviewQueue.length===0){ document.getElementById("app").innerHTML=`<h1>Review</h1><p class="sub">Nothing due right now.</p><button class="btn" onclick="showView('home')">← Home</button>`; return; }
+  if(state.reviewIdx>=state.reviewQueue.length){ document.getElementById("app").innerHTML=`<h1>Review complete ✓</h1><p class="sub">You cleared ${state.reviewDone} item${state.reviewDone===1?"":"s"}.</p><button class="btn" onclick="showView('home')">← Home</button>`; return; }
+  const ex=state.reviewQueue[state.reviewIdx];
+  let h=`<h1>Review</h1><p class="sub">Item ${state.reviewIdx+1} of ${state.reviewQueue.length}</p>
+  <div id="exbox">${renderExerciseHTML(ex)}</div>
+  <div class="row" style="margin-top:18px;"><span></span><button class="btn" onclick="nextReview()" style="${state.submitted===null?"display:none":""}">Next →</button></div>`;
+  document.getElementById("app").innerHTML=h;
+}
+function nextReview(){
+  const ex=state.reviewQueue[state.reviewIdx];
+  const p=loadProgress();
+  const prev=p.srs[ex.id]||{box:0,due:0};
+  const next=schedule(prev.box,state.submitted);
+  p.srs[ex.id]={...next,lastResult:state.submitted?"correct":"wrong"};
+  saveProgress(p);
+  state.reviewDone++; state.reviewIdx++; resetEx(); renderReview();
+}
+
+function renderUncle(){
+  let h=`<h1>${esc(UNCLE.title)}</h1><p class="sub">${esc(UNCLE.subtitle)}</p>`;
+  UNCLE.sections.forEach(s=>{
+    h+=`<h2>${esc(s.heading)}</h2><div class="section-card">`;
+    s.items.forEach(it=>{ h+=`<div class="uncle-item"><button class="speak" onclick="speak('${esc(it.urdu).replace(/'/g,"\\'")}','${esc(it.roman).replace(/'/g,"\\'")}',this)" title="Play">🔊</button><div class="u">${esc(it.urdu)}</div><div class="r">${esc(it.roman)}</div><div class="e">${esc(it.english)}</div></div>`; });
+    h+=`</div>`;
+  });
+  document.getElementById("app").innerHTML=h;
+}
+
+showView("home");
+</script>
+</body>
+</html>

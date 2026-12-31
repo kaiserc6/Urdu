@@ -1426,7 +1426,7 @@ function nextReview(){
   saveProgress(p);
   state.reviewDone++; state.reviewIdx++; resetEx(); renderReview();
 }
-
+ 
 function renderUncle(){
   let h=`<h1>${esc(UNCLE.title)}</h1><p class="sub">${esc(UNCLE.subtitle)}</p>`;
   UNCLE.sections.forEach(s=>{
